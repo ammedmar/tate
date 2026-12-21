@@ -50,7 +50,7 @@ We will denote elements in \(M \ot_G N\) simply by \(m \ot n\) (instead of \(m \
 	\[
 	M^\dd \coloneqq \hom_{\k[G]}(M,\k[G])
 	\]
-	is again a left \(\k[G]\)-modules, with left \(G\)-action given by \((g \cdot f)(m) = f(m)g^{-1}\).
+	is again a left \(\k[G]\)-module, with left \(G\)-action given by \((g \cdot f)(m) = f(m)g^{-1}\).
 \end{definition}
 
 Thus, if \(u^\dd\) is the dual of a basis element \(u\) of \(M\), we have that \(g \cdot u^\dd = (gu)^\dd\).
@@ -84,10 +84,17 @@ Let \(\Ch(R)\) be the category of unbounded chain complexes of left \(R\)-module
 	The \defn{derived category} \(\mathcal D(R)\) is the localization of \(\Ch(R)\) at the class \(\mathcal W\) of quasi-isomorphisms:
 	\[
 	\mathcal D(R) = \Ch(R)[\mathcal W^{-1}].
-	\]
+	\]	
 \end{definition}
 
-We will consider \(\cD(R)\) as a category enriched in \(\cD(R)\). %(see \cref{enrichments}).
+Given two chain complexes \(M\) and \(N\) in \(\cD(R)\), their \(\hom\) set is given by
+\[
+\Hom_{\cD(R)}(M, N) \coloneqq \Hom_{\cK(R)}(P,N) = \Hom_{\Ch(R)}(P,N) / \sim
+\]
+where \(P\to N\) is a cofibrant replacement of \(M\), and \(\cK(R)\) denotes the category of chain complexes and chain maps modulo chain homotopy.
+Thus, a morphism \(\varphi \colon M \to N\) is given by a chain homotopy class \(\varphi = [f]\), where \(f \colon P \to N\) in \(\Ch(R)\).
+
+We can consider \(\cD(R)\) as a category enriched in \(\cD(R)\) via the internal \(\hom\). %(see \cref{enrichments}).
 
 \begin{definition}
 	Let \(M\) and \(N\) in \(\cD(R)\). The \defn{internal} or \defn{enriched \(\hom\)} is the chain complex \(\underline{\Hom}_{\cD(R)}(M, N)\) given by
@@ -96,14 +103,12 @@ We will consider \(\cD(R)\) as a category enriched in \(\cD(R)\). %(see \cref{en
 	\]
 	where \(P \to M\) is a cofibrant replacement of \(M\), with differential
 	\[
-	d (f) \coloneqq (-1)^r f \circ d_M - d_N \circ f,
+	d (f) \coloneqq (-1)^r f \circ d_P - d_N \circ f,
 	\]
 	for \(f\) a degree \(r\) \(R\)-linear map \(P \to N\).
 \end{definition}
 
-Note that degree \(0\) cycles correspond to chain maps.
-We will refer to elements in \(\Hom_{\cD(R)}(M, N) \coloneqq H_0(\underline{\Hom}_{\cD(R)}(M, N))\) as morphisms in \(\cD(R)\).
-
+Note that degree \(0\) cycles correspond to chain maps. Furthermore, degree \(0\) homology classes recover the usual morphisms in \(\cD(R)\),  \(H_0(\underline{\Hom}_{\cD(R)}(M, N)) = \Hom_{\cD(R)}(M, N) \).
 \begin{remark}\label{DFpmorph}
 	Since \(\k\) is a field, the derived category \(\cD(\k)\) has the property that any chain complex \(V\) is canonically isomorphic to the complex \(H_*(V)\) with zero differential.
 	Furthermore, any morphism in \(\mathcal D(\k)\) is completely determined by its induced map on homology. This is explained in detail in \cref{derived}.
@@ -147,6 +152,21 @@ The mapping cone and mapping cocone constructions give models for the homotopy c
 	
 We now extend the definitions from \cref{Gmodules} to \(\cD(\k[G])\).
 
+\begin{definition}
+	If \(M\) and \(N\) in \(\cD(\k[G])\), the \(G\)-tensor \(M \otimes_G N\) is the chain complex in \(\cD(\k)\) defined as
+	\[
+	(M \otimes_G N)_r \coloneqq \bigoplus_{i+j=r} M_i \otimes_G N_j,
+	\]
+	with differential
+	\[
+	d(m \ot n) = (d m \ot n) + (-1)^{|m|} (m \ot dn).
+	\]
+\end{definition}
+Note that it is well defined, \(d(g^{-1}m \ot n) = d(m \ot gn)\).
+%\[
+%d(g^{-1}m \ot n) = (dg^{-1}m) \ot n + (-1)^{|m|} (g^{-1}m \ot dn) = (g^{-1}dm) \ot n + (-1)^{|m|}(m \ot gdn) = (dm \ot gn) + (-1)^{|m|}(m \ot dgn) = d(m \ot gn).
+%\]
+
 \begin{definition}	
 	Let \(M = (M_*,d_*)\), where \(d_r \colon M_{r+1} \to M_r\), be a chain complex in \(\cD(\k[G])\). The linear dual \(M^\vee\) is the chain complex \(\underline{\Hom}_{\cD(\k[G])}(M, \k[G])\).
 	More explicitly, 
@@ -163,20 +183,7 @@ Observe that \(d^\vee\) is indeed \(\k[G]\)-linear, with respect to the left act
 \[
 \left (g \cdot (d^\vee(f)\right ))(m) = \left (g \cdot (f \circ d)\right )(m) = f(dm)g^{-1} = (g\cdot f)(dm) = \left ((g \cdot f) \circ d\right )(m) = \left (d^\vee(g \cdot f)\right )(m).
 \]
-\begin{definition}
-	If \(M\) and \(N\) in \(\cD(\k[G])\), the \(G\)-tensor \(M \otimes_G N\) is the chain complex in \(\cD(\k)\) defined as
-	\[
-	(M \otimes_G N)_r \coloneqq \bigoplus_{i+j=r} M_i \otimes_G N_j,
-	\]
-	with differential
-	\[
-	d(m \ot n) = (d m \ot n) + (-1)^{|m|} (m \ot dn).
-	\]
-\end{definition}
-Note that it is well defined, \(d(g^{-1}m \ot n) = d(m \ot gn)\).
-%\[
-%d(g^{-1}m \ot n) = (dg^{-1}m) \ot n + (-1)^{|m|} (g^{-1}m \ot dn) = (g^{-1}dm) \ot n + (-1)^{|m|}(m \ot gdn) = (dm \ot gn) + (-1)^{|m|}(m \ot dgn) = d(m \ot gn).
-%\]
+
 
 
 \subsection{The Tate construction}
@@ -204,8 +211,7 @@ The homology groups of \(M_{hG}\) and \(M^{hG}\) recover group homology \(H_*(G;
 	that derives the classical map \(M_G \to M^G\) given by the action of the norm element \(N = \sum_{g \in G} g \in \k[G]\).
 \end{definition}
 
-Concretely, since \(\Hom_{\k[G]}(\k,\k[G]) \cong \k\), the linear dual \(W^\vee = \Hom_{\k[G]}(W,\k[G])\) is itself a cofibrant resolution of \(\k\).\martin{Shouldn't it be a fibrant resolution?}
-Thus, any chain homotopy equivalence \(W \xrightarrow{\sim} W^\vee\) induces the norm map via
+Concretely, since \(1\mapsto N\) gives \(\k \cong \Hom_{\k[G]}(\k,\k[G])\), the linear dual \(W^\vee = \underline{\Hom}_{\cD(\k[G])}(W,\k[G])\) is a cofibrant corresolution of \(\k\) and any chain homotopy equivalence \(W \xrightarrow{\sim} W^\vee\) induces (a scalar multiple of) the norm map via
 \[
 W \otimes_G M \longrightarrow W^\vee \otimes_G M \cong \Hom_G(W,M),
 \]
@@ -219,7 +225,6 @@ where the final isomorphism holds because \(W\) consists of finitely generated p
 \end{definition}
 
 The homology of \(M^{tG}\) recovers the \defn{Tate cohomology groups} \(\widehat H^*(G;M)\) when \(M\) is concentrated in degree \(0\).
-\anibal{The word agrees makes me expect a reference.}\martin{Is recover better?}
 The resulting cofibre sequence
 \[
 M_{hG} \xrightarrow{\Nm} M^{hG} \longrightarrow M^{tG}
