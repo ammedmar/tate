@@ -1,4 +1,6 @@
-\section{A multiplication on $\widehat W(p)$}\label{multiplications}
+% !TEX root = ../tate.tex
+
+\section{A multiplication on $\widehat W_p$}\label{multiplications}
  Steenrod (or May?) defined a comultiplication on the complex $W(p)$ by
 \begin{align*}
 \Delta(e_{2k})&= \sum_{i+j=k} e_{2i}\otimes e_{2j} + \sum_{k-1=i+j} \; \sum_{0\leq s<t<p} \rho^s e_{2i+1}\otimes \rho^t e_{2j+1}, \\
@@ -13,53 +15,46 @@ Its dual is the multiplication $m\colon W^\vee(p)\otimes W^\vee(p)\to W^\vee(p)$
 	\\
 	\rho^s \cdot e^\vee_{i+j}& \text{if $i$ is odd, $j$ is even and $s+1\equiv t \mod p$,}
 	\\
-	\sum_{u\in U^p_{s,t}}\rho^u\cdot e^\vee_{i+j} & \text{if $i$ is odd and $j$ is odd,}
+	\sum_{u\in U_p^{s,t}}\rho^u\cdot e^\vee_{i+j} & \text{if $i$ is odd and $j$ is odd,}
 	\\
 	0&\text{otherwise,}
 	\end{cases}
 \end{align*}
-for $i$ and $j$ non-positive integers. The set $U^p_{s,t}$ is defined for integers $s$ and $t$ as
+for $i$ and $j$ non-positive integers. The set $U_p^{s,t}$ is defined for integers $s$ and $t$ as
 \[
-U^p_{s,t}=\{u\in\{0,\cdots,p-1\}\, |\,  (s-u \mod p) < (t-u \mod p)\},
+U_p^{s,t}=\{u\in\{0,\cdots,p-1\}\, |\,  (s-u \mod p) < (t-u \mod p)\},
 \]
 where $\mod p$ is seen as a function $\Z\to \{0,\cdots,p-1\}$.
 
-Let $W_{\text{st}}(p)$ be the unbounded chain complex
+Let $W^{\text{st}}_p$ be the unbounded chain complex
 \[
  \cdots \xla{N\cdot} R\set{e_{-2}} \xla{T\cdot} R\set{e_{-1}} \xla{N\cdot} R\set{e_0} \xla{T\cdot} R\set{e_1} \xla{N\cdot} R\set{e_2} \xla{T\cdot} \cdots,
 \]
-in which $e_i$ has degree $i$. The dual $W_{\text{st}}^\vee(p)$ is the chain complex
+in which $e_i$ has degree $i$. The dual $(W^{\text{st}}_p)^\vee$ is the chain complex
 \[
- \cdots \xla{(\rho^{-1}-1)\cdot} R\set{e_{2}^\vee} \xla{-N\cdot} R\set{e_{1}^\vee} \xla{(\rho^{-1}-1)\cdot} R\set{e_0^\vee} \xla{-N\cdot} R\set{e_{-1}^\vee} \xla{(\rho^{-1}-1)\cdot} R\set{e_{-2}^\vee} \xla{-N\cdot} \cdots,
+ \cdots \xla{T^\vee\cdot} R\set{e_{2}^\vee} \xla{-N\cdot} R\set{e_{1}^\vee} \xla{T^\vee\cdot} R\set{e_0^\vee} \xla{-N\cdot} R\set{e_{-1}^\vee} \xla{T^\vee\cdot} R\set{e_{-2}^\vee} \xla{-N\cdot} \cdots,
 \]
-where $e_i^\vee$ has degree $-i$. Since the formula for $m$ only depends on the parity of $i$ and $j$, it extends to all integers $i$ and $j$, meaning that it defines a multiplication $m_{\text{st}}$ on $W^\vee_{\text{st}}(p)$.
+where $e_i^\vee$ has degree $-i$ and $T^\vee = (\rho^{-1}-1)$. Since the formula for $m$ only depends on the parity of $i$ and $j$, it extends to all integers $i$ and $j$, meaning that it defines a multiplication $m^{\text{st}}$ on $(W^{\text{st}}_p)^\vee$.
 
-There is an isomorphism $f\colon W^\vee_{\text{st}}\to \widehat W$ defined as $f(e^\vee_i)=\eta_{-i}e_{-i}$, with
-\begin{align*}
-	\eta_i&= \begin{cases}
-	-\rho & \text{if $i>0$ and odd,}
-	\\
-	1 &\text{otherwise.}
-	\end{cases}
-\end{align*}
+There is an isomorphism $f\colon (W^{\text{st}}_p)^\vee \to \widehat W_p$ defined by $f(e^\vee_{2k})=e_{-2k}$, and $f(e^\vee_{2k+1}) = -\rho e_{-(2k+1)}$.
 
 \[
 \begin{tikzcd}%[row sep=2.5em, column sep=huge]
 %
 \cdots &
-R\{e_{2}^\vee\} \arrow[l, "(\rho^{-1}-1)" '] \arrow[d, "1"] &
-R\{e_{1}^\vee\} \arrow[l, "-N" '] \arrow[d, "1"] &
-R\{e_0^\vee\} \arrow[l, "(\rho^{-1}-1)" '] \arrow[d, "1"] &
+R\{e_{2}^\vee\} \arrow[l, "T^\vee" '] \arrow[d, "1"] &
+R\{e_{1}^\vee\} \arrow[l, "-N" '] \arrow[d, "-\rho"] &
+R\{e_0^\vee\} \arrow[l, "T^\vee" '] \arrow[d, "1"] &
 R\{e_{-1}^\vee\} \arrow[l, "-N" '] \arrow[d, "-\rho"] &
-R\{e_{-2}^\vee\} \arrow[l, "(\rho^{-1}-1)" '] \arrow[d, "1"]&
+R\{e_{-2}^\vee\} \arrow[l, "T^\vee" '] \arrow[d, "1"]&
 \cdots \arrow[l, "-N" '] \\
 %
 \cdots &
-R\{e_{-2}\} \arrow[l, "(\rho^{-1}-1)" '] &
-R\{e_{-1}\} \arrow[l, "-N" '] &
-R\{e_0\} \arrow[l, "(\rho^{-1}-1)" '] &
-R\{e_{1}\} \arrow[l, "N" '] &
-R\{e_{2}\} \arrow[l, "(\rho-1)" '] &
+R\{\widehat e_{-2}\} \arrow[l, "T" '] &
+R\{\widehat e_{-1}\} \arrow[l, "-N" '] &
+R\{\widehat e_0\} \arrow[l, "T" '] &
+R\{\widehat e_{1}\} \arrow[l, "N" '] &
+R\{\widehat e_{2}\} \arrow[l, "T" '] &
 \cdots \arrow[l, "N" ']
 \end{tikzcd}
 \]
@@ -68,44 +63,45 @@ Thus, a multiplication $\widehat m$ can be defined on $\widehat W(p)$ via $f$ by
 %\widehat m(\rho^s e_i\otimes \rho^t e_j)= f (m_{\text{st}}(\rho^sf^{-1}(e_i)\otimes \rho^t f^{-1}(e_j))).
 %\]
 \[
-\widehat m:=f\circ m_{\text{st}}\circ (f^{-1}\otimes f^{-1}).
+\widehat m:=f\circ m^{\text{st}}\circ (f^{-1}\otimes f^{-1}).
 \]
 Define
-\begin{align*}
-	\nu_i&= \begin{cases}
-	1 & \text{if $i>0$,}
-	\\
-	0 &\text{if $i\leq 0$,}
-	\end{cases}
-\end{align*}
+%\begin{align*} %This was for Cone(N)
+%	\nu_i&= \begin{cases}
+%	1 & \text{if $i>0$,}
+%	\\
+%	0 &\text{if $i\leq 0$,}
+%	\end{cases}
+%\end{align*}
+%\[
+%\widehat U^p_{s,t,i,j}=\{u\in\{0,\cdots,p-1\}\, |\,  (s-\nu_i-u \mod p) < (t-\nu_j-u \mod p)\}.
+%\]
 \[
-\widehat U^p_{s,t,i,j}=\{u\in\{0,\cdots,p-1\}\, |\,  (s-\nu_i-u \mod p) < (t-\nu_j-u \mod p)\}.
+\widehat U_p^{s,t}=\{u\in\{0,\cdots,p-1\}\, |\,  (s-1-u \mod p) < (t-1-u \mod p)\}.
 \]
 An explicit formula for $\widehat m$ is
 \begin{align*}
-	\widehat m(\rho^s  e_i\otimes \rho^t e_j)&= \begin{cases}
-	\rho^s  e_{i+j}& \text{if $i$ is even, $j$ is even and $s\equiv t \mod p$,}
+	\widehat m(\rho^s  \widehat e_i\otimes \rho^t \widehat e_j)&= \begin{cases}
+	\rho^s \widehat e_{i+j}& \text{if $j$ is even and $s\equiv t \mod p$,}
 	\\
-	\rho^t e_{i+j}& \text{if $i$ is even, $j$ is odd and $s+\nu_j \equiv t \mod p$,}
+	\rho^t \widehat e_{i+j}& \text{if $i$ is even, $j$ is odd and $s+1 \equiv t \mod p$,}
 	\\
-	\rho^s e_{i+j}& \text{if $i$ is odd, $j$ is even and $s+1\equiv t+\nu_i \mod p$,}
-	\\
-	(-1)^{\nu_i\nu_j}\sum_{u\in \widehat U^p_{s,t,i,j}}\rho^u e_{i+j} & \text{if $i$ is odd and $j$ is odd,}
+	\sum_{u\in \widehat U_p^{s,t}}\rho^u \widehat e_{i+j} & \text{if $i$ is odd and $j$ is odd,}
 	\\
 	0&\text{otherwise.}
 	\end{cases}
 \end{align*}
 
-In particular, we have an explicit formula for a multiplication on the positive part of $\widehat W(p)$, which is a reindexing of $\Sigma^1 W(p)$. Let us denote by $W_+(p)$ the complex
+In particular, we have an explicit formula for a multiplication on the positive part of $\widehat W_p$, which is a reindexing of $W_p[1]$. Let us denote by $(W_p)_+$ the complex
 \[
-W_+(p) =\quad  \Fp\set{e_0} \xla{\varepsilon} R\set{e_1} \xla{N} R\set{e_2} \xla{T} R\set{e_3} \xla{N} \cdots,
+(W_p)_+ =\quad  \Fp\set{e_+} \xla{\varepsilon} R\set{e_1} \xla{T} R\set{e_2} \xla{N} R\set{e_3} \xla{T} \cdots,
 \]
-the augmentation of the positive part of $\widehat W(p)$. We define a multiplication $m_+$ on $W_+(p)$ by setting $e_0$ to be the unit of the multiplication %Find a better way to write this
+the augmentation of $W_p[1]$. We define a multiplication $m_+$ on $W_+(p)$ by setting $e_+$ to be the unit of the multiplication %Find a better way to write this
 \begin{align*}
-m_+(e_0\otimes e_0)&= e_0, \\
-m_+(\rho^s e_i\otimes e_0)&= \rho^s e_i, \\
-m_+(e_0\otimes \rho^s e_i)&= \rho^s e_i, \\
-m_+(\rho^s e_i\otimes \rho^t e_j)&= \widehat m(\rho^s e_i\otimes \rho^t e_j),
+m_+(e_+\otimes e_+)&= e_+, \\
+m_+(\rho^s e_i\otimes e_+)&= \rho^s e_i, \\
+m_+(e_+\otimes \rho^s e_i)&= \rho^s e_i, \\
+m_+(\rho^s e_i\otimes \rho^t e_j)&= \widehat m(\rho^s \widehat e_i\otimes \rho^t \widehat e_j),
 \end{align*}
 for positive integers $i$ and $j$.
 

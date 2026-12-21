@@ -255,42 +255,44 @@ W^\vee_p = \dots \xla{-N} R\set{e_3^\vee} \xla{T^\vee} R\set{e_2^\vee} \xla{-N} 
 where \(T^\vee = (\rho^{-1}-1)\), and \(e_i^\dd\) has degree \(-i\).
 
 Let \(N_{W_p} \colon W_p \xrightarrow{\sim} W^\vee_p\) be the map that is \(0\) in positive and negative degrees and sends \(e_0\) to \(N \cdot e_0^\vee\).
-Its mapping cone is the complex
+Its mapping cone is the unbounded complex
 \[
-\dots \xla{T^\vee} R\set{e_2^\vee} \xla{-N} R\set{e_1^\vee} \xla{T^\vee} R\set{e_0^\vee} \xla{N} R\set{e_0} \xla{T} R\set{e_1} \xla{N} \dots
+\cone (N) = \dots \xla{T^\vee} R\set{e_2^\vee} \xla{-N} R\set{e_1^\vee} \xla{T^\vee} R\set{e_0^\vee} \xla{N} R\set{e_0} \xla{T} R\set{e_1} \xla{N} \dots
 \]
 with \(e_i^\vee\) in degree \(-i\), and \(e_i\) in degree \(i+1\).
-We denote by \(\widehat W_p\) the complex obtained by relabeling the generators to match their degree:
+Let\(\widehat W_p\) denote the unbounded complex
 \[
-\dots \xla{T^\vee} R\set{\widehat e_{-2}} \xla{-N} R\set{\widehat e_{-1}} \xla{T^\vee} R\set{\widehat e_0} \xla{N} R\set{\widehat e_1} \xla{T} R\set{\widehat e_2} \xla{N} \dots
+\widehat W_p =\dots \xla{T} R\set{\widehat e_{-2}} \xla{N} R\set{\widehat e_{-1}} \xla{T} R\set{\widehat e_0} \xla{N} R\set{\widehat e_1} \xla{T} R\set{\widehat e_2} \xla{N} \dots
 \]
+with \(\widehat e_i\) in degree \(i\).
+There is an isomorphism \(\cone(N)\cong \widehat W_p\) given by \(e_i \mapsto \widehat e_{i+1}\), \(e^\vee_{2k} \mapsto \widehat e_{-2k}\) and \(e^\vee_{2k+1}\mapsto -\rho e_{-(2k+1)}\).
 
 Consider the cofibre sequence
 \[
-W_p \xra{N} W^\vee_p \to \widehat W_p.
+W_p \xra{N} W^\vee_p \to \cone(N) \cong \widehat W_p.
 \]
 For any chain complex \(M\) in \(\mathcal D(R)\), applying the functor \(- \ot_{\cyc_p} M\) to it gives a cofibre sequence representing the Tate cofibre sequence
 \[
 M_{h\cyc_p} \xra{\Nm} M^{h\cyc_p} \to M^{t\cyc_p}.
 \]
 In particular, \(\widehat W_p \otimes_{\cyc_p} M\) is a model for \(M^{t\cyc_p}\).
+The main advantage of this model is its \(2\)-periodicity: for each \(n\) in \(\bZ\), there is an isomorphism \(\theta_{2n} \colon \widehat W_p[2n] \to \widehat W_p\) given by \(\widehat e_i[2n]\mapsto \widehat e_{i+2n}\). Thus, \(M^{t\cyc_p}[2n] \cong M^{t\cyc_p}\).
 
 \begin{remark}
 	In \cref{multiplications} we give an explicit chain level formula for a multiplication on \(\widehat W_p\), which therefore induces the cup product on Tate cohomology. % at least with \(\Fp\) coefficients.
 \end{remark}
 
-Let \(\widetilde W_p\) be the mapping cocone of the norm map.
-Explicitly, \(\widetilde W_p = \widehat W_p[-1]\) is the complex
+Let \(\widetilde W_p \coloneqq \widehat W_p[-1]\) be the complex
 \[
-\dots \xla{-N} R\set{\widetilde e_{-2}} \xla{T^\vee} R\set{\widetilde e_{-1}} \xla{N} R\set{\widetilde e_0} \xla{T} R\set{\widetilde e_1} \xla{N} R\set{\widetilde e_2} \xla{T} \dots,
+\widetilde W_p  = \dots \xla{N} R\set{\widetilde e_{-2}} \xla{T} R\set{\widetilde e_{-1}} \xla{N} R\set{\widetilde e_0} \xla{T} R\set{\widetilde e_1} \xla{N} R\set{\widetilde e_2} \xla{T} \dots
 \]
 with \(\widetilde e_i \coloneqq \widehat e_{i+1}[-1]\) in degree \(i\).
 Since it fits in the fibre sequence
 \[
-\widetilde W_p \to W_p \xra{N} W^\vee_p,
+\widetilde W_p \cong \cone (N)[-1] \to W_p \xra{N} W^\vee_p,
 \]
-we have that \(\widetilde W_p \otimes_{\cyc_p} M \cong M^{t\cyc_p}[-1]\) for any \(M \in \cD(R)\).
-\anibal{\(\simeq\) vs \(\cong\), worth making explicit}
+we have that \(\widetilde W_p \otimes_{\cyc_p} M\) is a model for \(M^{t\cyc_p}[-1]\).
+
 
 \begin{remark}
 	There are some important cases for which \(M^{t\cyc_p}[-1] \cong M^{t\cyc_p}\) in \(\cD(\Fp)\).
@@ -303,7 +305,7 @@ we have that \(\widetilde W_p \otimes_{\cyc_p} M \cong M^{t\cyc_p}[-1]\) for any
 \end{remark}
 
 \begin{remark}
-	We can also regard \(H(\Fp^{t\cyc_p})\) as a free one-dimensional \(\Fp[u,u^{-1}]\)-module with action
+	We can also regard \(H(\Fp^{t\cyc_p})\) as a free one-dimensional \(\Fp[u,u^{-1}]\)-module with action \martin{This only works for \(\Ftwo\), we need to change it to \(\Fp[u,t,t^{-1}]\) for \(\Fp\).}
 	\[
 	u \cdot \widehat e_i \coloneqq \widehat e_{i+1}.
 	\]
