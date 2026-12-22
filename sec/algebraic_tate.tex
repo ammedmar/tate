@@ -6,85 +6,215 @@ Let \(V\) be a chain complex in \(\cD(\Fp)\).
 
 \subsection{The algebraic Tate diagonal}
 
+Let \(V^{\ot p}\) be the chain complex in \(\cD(\Fp[\cyc_p])\) with \(\cyc_p\)-action given by cyclically permuting the factors, with the appropriate grading signs.
+That is,
+\[
+\rho \cdot (v_1\ot \cdots \ot v_p) \coloneqq (-1)^{\sum_{i=1}^{p-1}|v_i||v_p|} (v_p \ot v_1 \ot \cdots \ot v_{p-1}).
+\]
+
 \begin{definition}
 	We denote by \(T_p\) the composite
 	\[
 	\cD(\Fp) \xra{- \otimes \overset{p}{\cdots} \otimes -} \cD(\Fp[\cyc_p]) \xra{(-)^{t\cyc_p}} \cD(\Fp).
 	\]
-	Explicitly, \(T_pV = (V^{\ot p})^{t\cyc_p}\) is the \(\cyc_p\)-Tate construction of the chain complex of \(\Fp[\cyc_p]\)-modules \(V^{\otimes p}\), whose \(\cyc_p\)-action is given by cyclically permuting the factors.
-\end{definition}
+	Explicitly, \(T_pV = (V^{\ot p})^{t\cyc_p}\) is the \(\cyc_p\)-Tate construction of \(V^{\otimes p}\), with the \(\cyc_p\)-action described above.
+	\end{definition}
 
 \begin{example}
-	Evaluating in \(V = \Fp\), we obtain \(T_p(\Fp) = (\Fp^{\otimes p})^{t\cyc_p} \cong \Fp^{t\cyc_p}\cong \bigoplus_{i} \Fp\{\widehat e_i\}\).
-	Also, observe that if we take a general suspension \(V = \Fp[n]\), then 
-	\[
-	T_p(\Fp[n]) = (\Fp[n]^{\ot p})^{t\cyc_p} \cong (\Fp[pn])^{t\cyc_p} \cong \bigoplus_{i} \Fp\{\widehat e_i\}[pn] \cong T_p(\Fp).\martin{I don't know if the general suspension case is useful apart from being a curiosity of the case \(\Fp\). It may confuse the reader.}
-	\]
+	Evaluating in \(V = \Fp\), we obtain \(T_p\Fp = (\Fp^{\otimes p})^{t\cyc_p} \cong \Fp^{t\cyc_p}\cong \bigoplus_{i} \Fp\{\widehat e_i\}\).
+%	Also, observe that if we take a general suspension \(V = \Fp[n]\), then 
+%	\[
+%	T_p(\Fp[n]) = (\Fp[n]^{\ot p})^{t\cyc_p} \cong (\Fp[pn])^{t\cyc_p} \cong \bigoplus_{i} \Fp\{\widehat e_i\}[pn] \cong T_p(\Fp).\martin{I don't know if the general suspension case is useful apart from being a curiosity of the case \(\Fp\). It may confuse the reader.}
+%	\]
 \end{example}
 
-For every chain complexes \(V_1\) and \(V_2\) in \(\cD(\Fp)\), there is a chain map in \(\cD(\Fp)\)
-\[
-\Phi \colon \underline{\Hom}_{\cD(\Fp)}(V_1,V_2) \to \underline{\Hom}_{\cD(\Fp)}(T_pV_1,T_pV_2)
-\]
-characterised in homology as follows.
-Let \(f\) be a homology class in \(H_r(\underline{\Hom}_{\cD(\Fp)}(V_1, V_2))\) and assume that \(V_1\) is already cofibrant.
-Thus, \(f\) corresponds to a morphism \(V_1 [r] \to V_2\) in \(\cD(\Fp)\).
-We define \(\Phi_*f \) to be the class in \(H_r(\underline{\Hom}_{\cD(\Fp)}(T_p V_1, T_p V_2))\) that corresponds to the morphism \((T_p V_1)[r] \to T_p V_2\) in \(\cD(\Fp)\) characterised in homology by the assignment
-\[
-\begin{tikzcd}[row sep=0, column sep=small]
-	H((T_p V_1)[r]) \arrow[r] & H(T_p V_2) \\
-	\widehat{e}_q \ot (v_1 \ot \cdots \ot v_p) \arrow[r, |->] & \widehat{e}_{q+(1-p)r} \ot (f_*v_1 \ot \cdots \ot f_*v_p).
-\end{tikzcd}
-\]
-In other words, \((\Phi_*f)_* = (\theta_{(1-p)r})_* \ot (f_*)^{\ot p}\), where \(\theta_{(1-p)r} \colon \widehat W_p[(1-p)r] \to \widehat W_p\) is the isomorphism in \(\cD(\Fp)\) characterised in homology by \(\widehat{e}_{q} \mapsto \widehat{e}_{q+(1-p)r}\).\martin{Maybe remove this paragraph.}
+\begin{remark}\label{suspension}
+	The periodicity isomorphism \(\theta_{p-1} \colon \widehat W[p-1] \to \widehat W\) from \cref{rperiodicity} induces an isomorphism \(\sigma \colon T_p(V[1])\to (T_pV)[1]\) in \(\cD(\Fp)\), for
+	\[
+	T_p(V[1]) \cong \widehat W_p \ot_{\cyc_p} (V[1])^{\ot p} \cong (\widehat W_p \ot_{\cyc_p} V^{\ot p})[p] \cong (\widehat W_p[p-1] \ot_{\cyc_p} V^{\ot p})[1] \xra{\theta_{p-1} \ot \id} (\widehat W_p \ot_{\cyc_p} V^{\ot p})[1]\cong (T_pV)[1].
+	\]
+\end{remark}
 
-In particular, if \(f \colon V_1 \to V_2\) is a morphism in \(\cD(\Fp)\), we denote \(T_p f \coloneqq \Phi_*f\).
+%Enrichment
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%For every chain complexes \(V_1\) and \(V_2\) in \(\cD(\Fp)\), there is a chain map in \(\cD(\Fp)\)
+%\[
+%\Phi \colon \underline{\Hom}_{\cD(\Fp)}(V_1,V_2) \to \underline{\Hom}_{\cD(\Fp)}(T_pV_1,T_pV_2)
+%\]
+%characterised in homology as follows.
+%Let \(f\) be a homology class in \(H_r(\underline{\Hom}_{\cD(\Fp)}(V_1, V_2))\) and assume that \(V_1\) is already cofibrant.
+%Thus, \(f\) corresponds to a morphism \(V_1 [r] \to V_2\) in \(\cD(\Fp)\).
+%We define \(\Phi_*f \) to be the class in \(H_r(\underline{\Hom}_{\cD(\Fp)}(T_p V_1, T_p V_2))\) that corresponds to the morphism \((T_p V_1)[r] \to T_p V_2\) in \(\cD(\Fp)\) characterised in homology by the assignment
+%\[
+%\begin{tikzcd}[row sep=0, column sep=small]
+%	H((T_p V_1)[r]) \arrow[r] & H(T_p V_2) \\
+%	\widehat{e}_q \ot (v_1 \ot \cdots \ot v_p) \arrow[r, |->] & \widehat{e}_{q+(1-p)r} \ot (f_*v_1 \ot \cdots \ot f_*v_p).
+%\end{tikzcd}
+%\]
+%In other words, \((\Phi_*f)_* = (\theta_{(1-p)r})_* \ot (f_*)^{\ot p}\), where \(\theta_{(1-p)r} \colon \widehat W_p[(1-p)r] \to \widehat W_p\) is the isomorphism in \(\cD(\Fp)\) characterised in homology by \(\widehat{e}_{q} \mapsto \widehat{e}_{q+(1-p)r}\).\martin{Maybe remove this paragraph.}
+%
+%In particular, if \(f \colon V_1 \to V_2\) is a morphism in \(\cD(\Fp)\), we denote \(T_p f \coloneqq \Phi_*f\).
+%
+%We thus have the following.
+%\begin{lemma}
+%	\(\Phi\) makes \(T_p\) into a \(\cD(\Fp)\)-enriched functor \(\cD(\Fp) \to \cD(\Fp)\).\martin{maybe it remains to show \(\Fp\)-linearity of \(\Phi\). The proof for that is analogous to the linearity of \(\Delta^t_p\).}
+%\end{lemma}
 
-We thus have the following.
-\begin{lemma}
-	\(\Phi\) makes \(T_p\) into a \(\cD(\Fp)\)-enriched functor \(\cD(\Fp) \to \cD(\Fp)\).\martin{maybe it remains to show \(\Fp\)-linearity of \(\Phi\). The proof for that is analogous to the linearity of \(\Delta^t_p\).}
-\end{lemma}
+%\begin{proposition}\label{DFpclassification}
+%	For any \(\cD(\Fp)\)-enriched functor \(F \colon \cD(\Fp) \to \cD(\Fp)\), evaluation at the chain complex \(\Fp\) concentrated in degree \(0\) induces an equivalence
+%	\[
+%	\Nat_{\Fun(\cD(\Fp),\cD(\Fp))}(\id_{\cD(\Fp)},F) \longrightarrow \Hom_{\cD(\Fp)}(\Fp,F(\Fp)).
+%	\]
+%\end{proposition}
+%
+%\begin{proof}
+%	Recall that \(\Hom_{\cD(\Fp)}(V_1,V_2)\cong H_0(\underline{\Hom}(V_1,V_2))\), where \(\underline{\Hom}\) denotes the internal or enriched \(\hom\) of \(\cD(\Fp)\).
+%	We have that \(\id_{\cD(\Fp)} \cong \underline{\Hom}(\Fp, - )\) as endofunctors of \(\cD(\Fp)\).
+%	
+%	Similarly, we can consider the category \(\Fun(\cD(\Fp),\cD(\Fp))\) enriched in \(\cD(\Fp)\), and denote by \(\underline{\Nat}\) the corresponding \(\hom\) chain complexes (see \cref{enrichments}).
+%	Again, \(H_0(\underline{\Nat}(F_1,F_2))\) recovers the natural transformations in \(\Nat(F_1,F_2)\).
+%	
+%	Thus, the enriched version of the Yoneda lemma (\cref{eyoneda}) gives us an equivalence
+%	\[
+%	\underline{\Nat}(\underline{\Hom}_{\cD(\Fp)}(\Fp, - ), F) \longrightarrow F(\Fp) \cong \underline{\Hom}_{\cD(\Fp)}(\Fp, F(\Fp)),
+%	\]
+%	and taking \(H_0\) gives the desired result.
+%\end{proof}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+%Exactness
 %\begin{lemma}%%%%%%%%%%%%%%%%
 %	\(T_p\) is an exact functor.\anibal{Proof? this cannot rely on spectra as your comment below might suggest. You might be missing a standard regerence in group cohomology. as this paper should sit in the intersection of the two fields. Also, I am assuming exact funtor is defined in the Derived Categories appendix? If so, add a link}\martin{I am not entirely sure if it is actually an exact functor, since \(T_p(V[n])=(T_pV)[pn]\), instead of \((T_pV)[n]\), a priori. However, since \(T_pV[-1] \cong T_pV\) that could be fixed. Either way, we no longer need exactness of \(T_p\) to prove \cref{DFpclassification}.}
 %\end{lemma}
 
 \begin{definition}
-	An \defn{algebraic Tate diagonal} is a nonzero (\(\Fp\)-linear) natural transformation \(\id_{\cD(\Fp)} \to T_p\) of (\(\cD(\Fp)\)-enriched) endofunctors of \(\cD(\Fp)\).\anibal{What are the morphisms in the target of the functors, that is what defines the type of maps that appear in the nat transf.}\martin{\(T_p\) is an endofunctor of \(\cD(\Fp)\), so morphisms of the derived category, which are explained in \cref{DFpmorph} and in \cref{derived}.}
+	An \defn{algebraic Tate diagonal} is a natural transformation \(\id_{\cD(\Fp)} \to T_p\) of endofunctors of \(\cD(\Fp)\). %(\(\cD(\Fp)\)-enriched)?
 \end{definition}
 
-We will show that, up to scalar multiplication, there is only one algebraic Tate diagonal.
+Observe that any natural transformation \(\alpha \colon \id_{\cD(\Fp)} \to T\), for \(T\) an endofunctor of \(\cD(\Fp)\), is completely determined by its value at each \(\Fp[n]\), since naturality imposes that every square of the form
+\begin{center}
+	\begin{tikzpicture}
+		\node (a) at (0,0){\(\Fp[n]\)};
+		\node (b) at (3,0){\(T (\Fp[n])\)};
+		\node (c) at (0,-2){\(V\)};
+		\node (d) at (3,-2){\(TV\)};
+		%
+		\draw[->](a)--node[above]{\(\alpha_{\Fp[n]}\)}(b);
+		\draw[->](c)--node[above]{\(\alpha_{V}\)}(d);
+		\draw[->](a)--node[right]{\([f_x]\)}(c);
+		\draw[->](b)--node[right]{\(T[f_x]\)}(d);
+	\end{tikzpicture}
+\end{center}
+commutes in \(\cD(\Fp)\), where \(x\) is a degree \(n\) cycle of \(V\), and \(f_x\) maps \(1[n]\) to \(x\).
+Thus, as \([f_x]_*=f_{[x]} \colon \Fp[n] \to H(V)\), taking homology we obtain that \((\alpha_V)_*([x]) = (T[f_x])_* \circ (\alpha_{\Fp[n]})_*(1[n])\), and this is enough to characterise each component \(\alpha_V\).
+
+Therefore, to understand the set of all natural transformations \(\alpha \colon \id_{\cD(\Fp)} \to T\), which we denote by \(\Nat_{\cD(\Fp)}(\id_{\cD(\Fp)}, T)\), one just needs to determine the possible values that the \(\alpha_{\Fp[n]}\) can take.
+Every map \(\Fp[n] \to H(T(\Fp[n]))\) is of the form \(f_{w_n}\) for some homology class \(w_n\) of \(H_n(T(\Fp[n]))\), which means that \(\Nat_{\cD(\Fp)}(\id_{\cD(\Fp)}, T)\) is a subset of \(\Pi_n H_n(T(\Fp[n])\).
+Namely, the one consisting of \(\bZ\)-tuples \((\dots, w_{-1}, w_0, w_1,\dots)\) such that the assignment
+\[
+(\alpha_V)_*([x]) = (T[f_x])_* (w_n)
+\]
+defines an actual graded \(\Fp\)-linear map \(H(V) \to H(TV)\).
+
+More concretely, the condition that needs to hold is that, for any \([x]\) and \([y]\) in \(H_n(V)\),
+\[
+(\alpha_V)_*([x]+[y]) = (T[f_{x+y}])_*(w_n) = (T([f_x]+[f_y]))_*(w_n)
+\]
+is the same as
+\[
+(\alpha_V)_*([x]) + (\alpha_V)_*([y]) = (T[f_x])_*+(T[f_y])_*(w_n).
+\]
+That is,
+\begin{equation}\label{add_condition}
+\left (T([f_x]+[f_y]) - T[f_x] - T[f_y]\right )_*(w_n) = 0.
+\end{equation}
+Observe that, if \(T\) is an additive functor, this is satisfied for any element of \(\Pi_n H_n(T(\Fp[n]))\), which then coincides with \(\Nat_{\cD(\Fp)}(\id_{\cD(\Fp)}, T)\). We will show in \cref{additivity} that \(T_p\) is an additive functor, but for the moment we only need the following weaker statement.
+
+\begin{lemma}
+	\(T_p\) satisfies (\ref{add_condition}) for any element of \(\Pi_n H_n(T_p(\Fp[n]))\).
+\end{lemma}
+
+\begin{proof}
+	First, note that the only \(n\)-cycle of \(\widehat W \ot_{\cyc_p} (\Fp[n])^{\ot p}\) is \(\widehat e_{(1-p)n} \ot (1[n])^{\ot p}\) (up to scalar), so
+	\[
+	H_n(T_p(\Fp[n])) = H_n (\widehat W \ot_{\cyc_p} (\Fp[n])^{\ot p}) = \Fp\{\widehat e_{(1-p)n} \ot (1[n])^{\ot p}\}.
+	\]
+	
+	Thus, let \(w_n = a_n \left (\widehat e_{(1-p)n} \ot (1[n])^{\ot p} \right )\), and \([x]\), \([y] \in H(V)\).
+	We have
+	\[
+	\left (T_p([f_x]+[f_y]) - T_p[f_x] - T_p[f_y]\right )_*(w_n) = a_n \left (\widehat e_{(1-p)n} \ot ([x]+[y])^{\ot p} - \widehat e_{(1-p)n} \ot [x]^{\ot p} - \widehat e_{(1-p)n} \ot [y]^{\ot p} \right ).
+	\]
+	\(([x]+[y])^{\ot p}\) is a sum of \(2^p\) terms, corresponding to the set of all possible words of length \(p\) using the letters \([x]\) and \([y]\).
+	The cyclic group acts on this set by permutation, and there are two types of orbits: those consisting of a single element and those free with \(p\) elements.
+	There are two trivial orbits with a single element, corresponding to \([x]^{\otimes p}\) and \([y]^{\otimes p}\) respectively.
+	Let \({\bf z}_1,\dots,{\bf z}_{(2^p-2)/p}\) be representatives of the remaining orbits.
+	We can write
+	\[
+	\widehat e_{(1-p)n} \ot ([x]+[y])^{\ot p} = \widehat e_{(1-p)n} \ot [x]^{\ot p} + \widehat e_{(1-p)n} \ot [y]^{\ot p} + \sum_{i=1}^{(2^p-2)/p} \widehat e_{(1-p)n} \ot N{\bf z}_i,
+	\]
+	but the elements \(\widehat e_{(1-p)n} \ot N{\bf z}_i\) lie on the subcomplex of \(\widehat W_p \ot H(V)^{\ot p}\) of free orbits, which is acyclic, meaning that the term \(\sum_{i=1}^{(2^p-2)/p} \widehat e_{(1-p)n} \ot N{\bf z}_i\) vanishes.\martin{Maybe better to just say that they are norm classes and so they vanish.}
+\end{proof}
+
+
+
+%In particular, we have the following.
+%
+%\begin{corollary}
+%	The graded \(\Fp\)-vector space of algebraic Tate diagonals is \(\Pi_n \Fp\).
+%\end{corollary}
+%
+%\begin{proof}
+%	The only \(n\)-cycle of \(\widehat W \ot_{\cyc_p} (\Fp[n])^{\ot p}\) is \(\widehat e_{(1-p)n} \ot (1[n])^{\ot p}\) (up to nonzero scalar), so
+%	\[
+%	H_n(T_p(\Fp[n])) = H_n (\widehat W \ot_{\cyc_p} (\Fp[n])^{\ot p}) = \Fp\{\widehat e_{(1-p)n} \ot (1[n])^{\ot p}\} \cong \Fp
+%	\]
+%\end{proof}
+%We will show that, up to scalar multiplication, there is only one algebraic Tate diagonal.
+
+
+
 %To do so we will first state the version on \(\cD(\Fp)\) of Proposition III.1.2 from [Nikolaus-Scholze].
 %Consider the full subcategory \(\Fun^{\mathrm{Ex}}(\cD(\Fp),\cD(\Fp)) \subset \Fun(\cD(\Fp),\cD(\Fp))\) of exact functors.
 
-\begin{proposition}\label{DFpclassification}
-	For any \(\cD(\Fp)\)-enriched functor \(F \colon \cD(\Fp) \to \cD(\Fp)\), evaluation at the chain complex \(\Fp\) concentrated in degree \(0\) induces an equivalence
-	\[
-	\Nat_{\Fun(\cD(\Fp),\cD(\Fp))}(\id_{\cD(\Fp)},F) \longrightarrow \Hom_{\cD(\Fp)}(\Fp,F(\Fp)).
-	\]
-\end{proposition}
-
-\begin{proof}
-	Recall that \(\Hom_{\cD(\Fp)}(V_1,V_2)\cong H_0(\underline{\Hom}(V_1,V_2))\), where \(\underline{\Hom}\) denotes the internal or enriched \(\hom\) of \(\cD(\Fp)\).
-	We have that \(\id_{\cD(\Fp)} \cong \underline{\Hom}(\Fp, - )\) as endofunctors of \(\cD(\Fp)\).
-	
-	Similarly, we can consider the category \(\Fun(\cD(\Fp),\cD(\Fp))\) enriched in \(\cD(\Fp)\), and denote by \(\underline{\Nat}\) the corresponding \(\hom\) chain complexes (see \cref{enrichments}).
-	Again, \(H_0(\underline{\Nat}(F_1,F_2))\) recovers the natural transformations in \(\Nat(F_1,F_2)\).
-	
-	Thus, the enriched version of the Yoneda lemma (\cref{eyoneda}) gives us an equivalence
-	\[
-	\underline{\Nat}(\underline{\Hom}_{\cD(\Fp)}(\Fp, - ), F) \longrightarrow F(\Fp) \cong \underline{\Hom}_{\cD(\Fp)}(\Fp, F(\Fp)),
-	\]
-	and taking \(H_0\) gives the desired result.
-\end{proof}
 
 Therefore, 
 
+\begin{corollary}\label{classification}
+	Every algebraic Tate diagonal \(\alpha \colon \id_{\cD(\Fp)} \to T_p\) is characterised on homology by
+	\[
+	\begin{tikzcd}[row sep=0, column sep=small]
+		(\alpha_V)_* &[-20pt] \colon H(V) \arrow[r] & H(T_pV) \\
+		& v \arrow[r, |->] & a_{|v|} \left (\widehat{e}_{(1-p)|v|} \ot (v \ot \overset{p}{\cdots} \ot v)\right ),
+	\end{tikzcd}
+	\]
+	for some \(\bZ\)-tuple \((\dots, a_{-1}, a_0, a_1,\dots)\in \Pi_n\Fp\).\martin{Is \(\bZ\)-tuple correct?}
+\end{corollary}\martin{Here I can write a comment about May's construction corresponding in this sense with the \(\bZ\)-tuple with \(a_n=\nu(n)\).}
 
-\begin{corollary}
-	The set of algebraic tate diagonals, together with the zero natural transformation, is a one dimensional \(\Fp\)-vector space.
-\end{corollary}
+We will focus in a subspace of the algebraic Tate diagonals.
+
+\begin{definition}
+	An algebraic Tate diagonal is \defn{stable} if \(\sigma \circ \alpha_{V[1]}=(\alpha_V)[1]\) for every \(V\), where \(\sigma \colon T_p(V[1])\to (T_pV)[1]\) is the isomorphism from \cref{suspension}.\martin{Other names could be exact or enriched.}
+\end{definition}
+
+\begin{remark} Observe that, for any \(v\in H(V)\),
+	\[
+	\sigma_* \circ (\alpha_{V[1]})_*(v[1]) = \sigma_*\left (a_{|v[1]|}\left (\widehat{e}_{(1-p)(|v[1]|)} \ot (v[1])^{\ot p}\right )\right ) = a_{|v|+1}\left (\widehat{e}_{(1-p)(|v|)} \ot v^{\ot p}\right )[1],
+	\]
+	while
+	\[
+	((\alpha_V)[1])_*(v[1]) = \left ((\alpha_V)_*(v)\right )[1] =a_{|v|}\left (\widehat{e}_{(1-p)(|v|)} \ot v^{\ot p}\right )[1],
+	\]
+	which means that stable algebraic Tate diagonals correspond, in the sense of \cref{classification}, to \(\bZ\)-tuples such that \(a_n=a_0\) for every \(n\).
+	Thus they form the subspace of \(\Pi_n\Fp\) generated by \((\dots,1,1,1,\dots)\), and differ only by scalar multiplication.
+\end{remark}
+
+We are interested precisely in the stable algebraic Tate diagonal corresponding to \(a_0=1\).
+%
+%\begin{corollary}
+%	The set of algebraic tate diagonals, together with the zero natural transformation, is a one dimensional \(\Fp\)-vector space.
+%\end{corollary}
 
 % and we can characterise the algebraic Tate diagonal in the following way:
 % \begin{proposition}
@@ -96,73 +226,134 @@ Therefore,
 	% 	\martin{This isn't completely canonical tho, it depends on the choice of the isomorphism \(T_p(\Fp)_0 \cong \Fp\set{\widehat e_0}\).}
 	% \end{proposition}
 
-We now describe a generator of such \(\Fp\)-vector space.
-Let us identify \(H(\widehat W_p \ot_{\cyc_p} V^{\ot p}) \xra{\cong} H(T_pV)\).\martin{Maybe write this identification before}
-
 \begin{definition}
-	Let \(\Delta^t_p\) be the natural transformation
+	The \defn{algebraic Tate diagonal} \(\Delta^t_p\) is the natural transformation
 	\[
 	\Delta^t_p \colon \id_{\cD(\Fp)} \to T_p
 	\]
 	which is characterised on homology by
 	\[
 	\begin{tikzcd}[row sep=0, column sep=small]
-		(\Delta^t_pV)_* &[-20pt] \colon H(V) \arrow[r] & H(T_pV) \\
+		(\Delta^t_{p,V})_* &[-20pt] \colon H(V) \arrow[r] & H(T_pV) \\
 		& v \arrow[r, |->] & \widehat{e}_{(1-p)|v|} \ot (v \ot \overset{p}{\cdots} \ot v).
 	\end{tikzcd}
 	\]
 \end{definition}
 
 %We will often ommit the isomorphism \(\varphi\) for clarity of notation, and denote the components simply by \(\Delta^t_p\) instead of \(\Delta^t_pV\).
-For clarity of notation, we will often denote the components simply by \(\Delta^t_p\) instead of \(\Delta^t_pV\).
+For clarity of notation, we will often denote the components simply by \(\Delta^t_p\) instead of \(\Delta^t_{p,V}\).
 
-Observe that \(\Delta^t_p\) is nonzero.
-In fact, evaluated at \(\Fp\) corresponds to the inclusion \(\Fp \hookrightarrow T_p(\Fp)\) given by \(1 \mapsto \widehat e_0\).
-To conclude that \(\Delta^t_p\) is indeed an algebraic Tate diagonal, it remains to prove its linearity.
+%Observe that \(\Delta^t_p\) is nonzero.
+%In fact, evaluated at \(\Fp\) corresponds to the inclusion \(\Fp \hookrightarrow T_p(\Fp)\) given by \(1 \mapsto \widehat e_0\).
+%To conclude that \(\Delta^t_p\) is indeed an algebraic Tate diagonal, it remains to prove its linearity.
 
-\begin{lemma}\label{linearity}
-	\(\Delta^t_p\) is \(\bF_p\)-linear.
-\end{lemma}
+%\begin{lemma}\label{linearity}
+%	\(\Delta^t_p\) is \(\bF_p\)-linear.
+%\end{lemma}
+%
+%\begin{proof}
+%	First we check scalar multiplicativity, let \(a \in \bF_p\) and \(x \in H_n(V)\).
+%	\[
+%	\Delta^t_p(ax) = \widehat e_{(1-p)n} \ot (ax)^{\ot p} = a^p(\widehat e_{(1-p)n} \ot x^{\ot p}) = a\Delta^t_p(x),
+%	\]
+%	where the last equality holds in \(\bF_p\) due to Fermat's little theorem.
+%	Now, for additivity, let \(x\) and \(y \in H_n(V)\).
+%	We have
+%	\[
+%	\Delta^t_p(x+y) = \widehat e_{(1-p)n} \ot (x+y)^{\ot p}.
+%	\]
+%	The term \((x+y)^{\ot p}\) is a sum of \(2^p\) terms, corresponding to the set of all possible words of length \(p\) using the letters \(x\) and \(y\).
+%	The cyclic group acts on this set by permutation, and there are two types of orbits: those consisting of a single element and those free with \(p\) elements.
+%	There are two trivial orbits with a single element, corresponding to \(x^{\otimes p}\) and \(y^{\otimes p}\) respectively.
+%	Let \({\bf w}_1,\dots,{\bf w}_{(2^p-2)/p}\) be representatives of the remaining orbits.
+%	Thus, we can write
+%	\[
+%	\widehat e_{(1-p)n} \ot (x+y)^{\ot p} = \widehat e_{(1-p)n} \ot x^{\ot p} + \widehat e_{(1-p)n} \ot y^{\ot p} + \sum_{i=1}^{(2^p-2)/p} \widehat e_{(1-p)n} \ot N{\bf w}_i,
+%	\]
+%	% 	but
+%	% 	\[
+%	% 	\widehat e_{(1-p)n} \ot_{\cyc_p} N{\bf w}_i = N\widehat e_{(1-p)n} \ot_{\cyc_p} {\bf w}_i = d\widehat e_{(1-p)n+1} \ot_{\cyc_p} {\bf w}_i = d(\widehat e_{(1-p)n+1} \ot_{\cyc_p} {\bf w}_i),
+%	% 	\]
+%	% 	where the second equality holds because \((1-p)n+1\) is an odd number for \(p\) prime (and \(d\widehat e_j = N\widehat e_{j-1}\) for any \(j\) if \(p=2\)), and the last equality holds since \(x\) and \(y\) are cycles.
+%	but the elements \(\widehat e_{(1-p)n} \ot N{\bf w}_i\) lie on the subcomplex of \(\widehat W_p \ot H(V)^{\ot p}\) of free orbits, which is acyclic, meaning that the term \(\sum_{i=1}^{(2^p-2)/p} \widehat e_{(1-p)n} \ot N{\bf w}_i\) vanishes, and so
+%	\[
+%	\Delta^t_p(x+y) = \Delta^t_p(x) + \Delta^t_p(y).\qedhere
+%	\]
+%\end{proof}
 
-\begin{proof}
-	First we check scalar multiplicativity, let \(a \in \bF_p\) and \(x \in H_n(V)\).
-	\[
-	\Delta^t_p(ax) = \widehat e_{(1-p)n} \ot (ax)^{\ot p} = a^p(\widehat e_{(1-p)n} \ot x^{\ot p}) = a\Delta^t_p(x),
-	\]
-	where the last equality holds in \(\bF_p\) due to Fermat's little theorem.
-	Now, for additivity, let \(x\) and \(y \in H_n(V)\).
-	We have
-	\[
-	\Delta^t_p(x+y) = \widehat e_{(1-p)n} \ot (x+y)^{\ot p}.
-	\]
-	The term \((x+y)^{\ot p}\) is a sum of \(2^p\) terms, corresponding to the set of all possible words of length \(p\) using the letters \(x\) and \(y\).
-	The cyclic group acts on this set by permutation, and there are two types of orbits: those consisting of a single element and those free with \(p\) elements.
-	There are two trivial orbits with a single element, corresponding to \(x^{\otimes p}\) and \(y^{\otimes p}\) respectively.
-	Let \({\bf w}_1,\dots,{\bf w}_{(2^p-2)/p}\) be representatives of the remaining orbits.
-	Thus, we can write
-	\[
-	\widehat e_{(1-p)n} \ot (x+y)^{\ot p} = \widehat e_{(1-p)n} \ot x^{\ot p} + \widehat e_{(1-p)n} \ot y^{\ot p} + \sum_{i=1}^{(2^p-2)/p} \widehat e_{(1-p)n} \ot N{\bf w}_i,
-	\]
-	% 	but
-	% 	\[
-	% 	\widehat e_{(1-p)n} \ot_{\cyc_p} N{\bf w}_i = N\widehat e_{(1-p)n} \ot_{\cyc_p} {\bf w}_i = d\widehat e_{(1-p)n+1} \ot_{\cyc_p} {\bf w}_i = d(\widehat e_{(1-p)n+1} \ot_{\cyc_p} {\bf w}_i),
-	% 	\]
-	% 	where the second equality holds because \((1-p)n+1\) is an odd number for \(p\) prime (and \(d\widehat e_j = N\widehat e_{j-1}\) for any \(j\) if \(p=2\)), and the last equality holds since \(x\) and \(y\) are cycles.
-	but the elements \(\widehat e_{(1-p)n} \ot N{\bf w}_i\) lie on the subcomplex of \(\widehat W_p \ot H(V)^{\ot p}\) of free orbits, which is acyclic, meaning that the term \(\sum_{i=1}^{(2^p-2)/p} \widehat e_{(1-p)n} \ot N{\bf w}_i\) vanishes, and so
-	\[
-	\Delta^t_p(x+y) = \Delta^t_p(x) + \Delta^t_p(y).\qedhere
-	\]
-\end{proof}
 
-\begin{corollary}
-	Every algebraic Tate diagonal is of the form \(a\Delta^t_p\), for \(a \in \Fp^\times\).
-\end{corollary}
 
-This means that, up to non-zero scalar multiplication, \(\Delta^t_p\) is the only algebraic Tate diagonal, thus, we refer to it as \defn{the algebraic Tate diagonal}.
+
+
+%This means that, up to non-zero scalar multiplication, \(\Delta^t_p\) is the only algebraic Tate diagonal, thus, we refer to it as \defn{the algebraic Tate diagonal}.
 
 %\begin{remark}
 %	Note that \(\Delta^t_p\) is not canonical, since it depends on the choice of the isomorphism \(\varphi\).
 %\end{remark}
+\subsection{Monoidality}
+
+The identity functor \(\id_{\cD(\Fp)}\) is a strong monoidal functor: for chain complexes \(C\) and \(D\), there is a natural morphism \(\kappa\) in \(\cD(\Fp)\) that is characterised in homology by the Künneth isomorphism \martin{is this correctly formulated? Or rather \(\kappa\) is the identity, which is characterised in homology by the kunneth isomorphism? Thus the identity is monoidal, not lax monoidal. Anibal: The identity better be strong monoidal. }
+\[
+\kappa_* \colon H(C) \otimes H(D) \longrightarrow H(C \otimes D).
+\]
+
+\begin{proposition}
+	The functor \(T_p\) admits a lax monoidal structure.
+\end{proposition}
+
+\begin{proof}
+	We can define the natural morphism characterised by
+	\[
+	\mu_* \circ \kappa_* \colon H\big(\widehat W_p \otimes_{\cyc_p} C^{\otimes p}\big) \otimes H\big(\widehat W_p \otimes_{\cyc_p} D^{\otimes p}\big) \longrightarrow H\big(\widehat W_p \otimes_{\cyc_p} (C \otimes D)^{\otimes p}\big),
+	\]
+	where
+	\[
+	\mu_* \colon H\big((\widehat W_p \otimes_{\cyc_p} C^{\otimes p}) \otimes (\widehat W_p \otimes_{\cyc_p} D^{\otimes p})\big) \longrightarrow H\big(\widehat W_p \otimes_{\cyc_p} (C \otimes D)^{\otimes p}\big)
+	\]
+	is induced by the assignment
+	\[
+	[(\rho^a e_i \otimes \mathbf{c}) \otimes (\rho^b e_j \otimes \mathbf{d})] \longmapsto [e_{i+j} \otimes \mathrm{Sh}(\rho^{-a}\mathbf{c},\rho^{-b}\mathbf{d})],
+	\]
+	for \(\mathbf{c} = c_1 \otimes \cdots \otimes c_p \in C^{\otimes p}\) and \(\mathbf{d} = d_1 \otimes \cdots \otimes d_p \in D^{\otimes p}\).
+	Here \(\mathrm{Sh}\) denotes the shuffle map \(C^{\otimes p} \times D^{\otimes p} \to (C \otimes D)^{\otimes p}\) given by
+	\[
+	((c_1 \otimes \cdots \otimes c_p),(d_1 \otimes \cdots \otimes d_p)) \longmapsto (c_1 \otimes d_1) \otimes \cdots \otimes (c_p \otimes d_p).
+	\]
+	Its is clear that the morphism is well defined and that it gives a lax monoidal structure for \(T_p\).
+\end{proof}
+
+\begin{lemma}
+	The algebraic Tate diagonal is a monoidal natural transformation \martin{Change it to a statement that specifies the coefficients needed to make an algebraic Tate diagonal monoidal.}
+	\[
+	\Delta^t_p \colon \id_{\cD(\Fp)} \longrightarrow T_p
+	\]
+	with respect to the described lax monoidal structures.
+\end{lemma}
+
+\begin{proof}
+	The following diagram commutes for all chain complexes \(C\) and \(D\). 
+
+	\begin{center}
+		\begin{tikzpicture}
+			\node (a) at (-3,2) {\(H(C) \otimes H(D)\)};
+			\node (b) at (4,2) {\(H(\widehat W_p \otimes_{C_p} C^{\otimes p}) \otimes H(\widehat W_p \otimes_{C_p} D^{\otimes p})\)};
+			\node (c) at (-3,0) {\(H(C \otimes D)\)};
+			\node (d) at (4,0) {\(H(\widehat W_p \otimes_{C_p} (C \otimes D)^{\otimes p})\)};
+			%
+			\draw[->] (a) -- node[above] {\((\Delta^t_p)_* \otimes (\Delta^t_p)_*\)} (b);
+			\draw[->] (a) -- node[right] {\(\kappa_*\)} (c);
+			\draw[->] (b) -- node[right] {\(\mu_* \circ \kappa_*\)} (d);
+			\draw[->] (c) -- node[above] {\((\Delta^t_p)_* \circ \otimes\)} (d);
+		\end{tikzpicture}
+	\end{center}
+\end{proof}
+
+\begin{corollary}
+	The algebraic Tate diagonal is the only algebraic Tate diagonal that is both stable and monoidal.
+\end{corollary}
+\begin{proof}
+	\martin{The idea is that monoidal implies \(a_n=(a_1)^n\) and stable implies \(a_n=a_0\).}
+\end{proof}
 
 \subsection{Properties of \(T_pV\)}
 
@@ -220,60 +411,3 @@ In other words, we have the following.
 	\]
 \end{corollary}
 
-\subsection{Monoidality}
-
-The identity functor \(\id_{\cD(\Fp)}\) is a strong monoidal functor: for chain complexes \(C\) and \(D\), there is a natural morphism \(\kappa\) in \(\cD(\Fp)\) that is characterised in homology by the Künneth isomorphism \martin{is this correctly formulated? Or rather \(\kappa\) is the identity, which is characterised in homology by the kunneth isomorphism? Thus the identity is monoidal, not lax monoidal. Anibal: The identity better be strong monoidal. }
-\[
-\kappa_* \colon H(C) \otimes H(D) \longrightarrow H(C \otimes D).
-\]
-
-\begin{proposition}
-	The functor \(T_p\) admits a lax monoidal structure.
-\end{proposition}
-
-\begin{proof}
-	We can define the natural morphism characterised by
-	\[
-	\mu_* \circ \kappa_* \colon H\big(\widehat W_p \otimes_{\cyc_p} C^{\otimes p}\big) \otimes H\big(\widehat W_p \otimes_{\cyc_p} D^{\otimes p}\big) \longrightarrow H\big(\widehat W_p \otimes_{\cyc_p} (C \otimes D)^{\otimes p}\big),
-	\]
-	where
-	\[
-	\mu_* \colon H\big((\widehat W_p \otimes_{\cyc_p} C^{\otimes p}) \otimes (\widehat W_p \otimes_{\cyc_p} D^{\otimes p})\big) \longrightarrow H\big(\widehat W_p \otimes_{\cyc_p} (C \otimes D)^{\otimes p}\big)
-	\]
-	is induced by the assignment
-	\[
-	[(\rho^a e_i \otimes \mathbf{c}) \otimes (\rho^b e_j \otimes \mathbf{d})] \longmapsto [e_{i+j} \otimes \mathrm{Sh}(\rho^{-a}\mathbf{c},\rho^{-b}\mathbf{d})],
-	\]
-	for \(\mathbf{c} = c_1 \otimes \cdots \otimes c_p \in C^{\otimes p}\) and \(\mathbf{d} = d_1 \otimes \cdots \otimes d_p \in D^{\otimes p}\).
-	Here \(\mathrm{Sh}\) denotes the shuffle map \(C^{\otimes p} \times D^{\otimes p} \to (C \otimes D)^{\otimes p}\) given by
-	\[
-	((c_1 \otimes \cdots \otimes c_p),(d_1 \otimes \cdots \otimes d_p)) \longmapsto (c_1 \otimes d_1) \otimes \cdots \otimes (c_p \otimes d_p).
-	\]
-	Its is clear that the morphism is well defined and that it gives a lax monoidal structure for \(T_p\).
-\end{proof}
-
-\begin{lemma}
-	The algebraic Tate diagonal is a monoidal natural transformation
-	\[
-	\Delta^t_p \colon \id_{\cD(\Fp)} \longrightarrow T_p
-	\]
-	with respect to the described lax monoidal structures.
-\end{lemma}
-
-\begin{proof}
-	The following diagram commutes for all chain complexes \(C\) and \(D\).
-
-	\begin{center}
-		\begin{tikzpicture}
-			\node (a) at (-3,2) {\(H(C) \otimes H(D)\)};
-			\node (b) at (4,2) {\(H(\widehat W_p \otimes_{C_p} C^{\otimes p}) \otimes H(\widehat W_p \otimes_{C_p} D^{\otimes p})\)};
-			\node (c) at (-3,0) {\(H(C \otimes D)\)};
-			\node (d) at (4,0) {\(H(\widehat W_p \otimes_{C_p} (C \otimes D)^{\otimes p})\)};
-			%
-			\draw[->] (a) -- node[above] {\((\Delta^t_p)_* \otimes (\Delta^t_p)_*\)} (b);
-			\draw[->] (a) -- node[right] {\(\kappa_*\)} (c);
-			\draw[->] (b) -- node[right] {\(\mu_* \circ \kappa_*\)} (d);
-			\draw[->] (c) -- node[above] {\((\Delta^t_p)_* \circ \otimes\)} (d);
-		\end{tikzpicture}
-	\end{center}
-\end{proof}
