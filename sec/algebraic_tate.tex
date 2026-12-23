@@ -131,7 +131,7 @@ That is,
 \end{equation}
 Observe that, if \(T\) is an additive functor, this is satisfied for any element of \(\Pi_n H_n(T(\Fp[n]))\), which then coincides with \(\Nat_{\cD(\Fp)}(\id_{\cD(\Fp)}, T)\). We will show in \cref{additivity} that \(T_p\) is an additive functor, but for the moment we only need the following weaker statement.
 
-\begin{lemma}
+\begin{lemma}\label{weakadditivity}
 	\(T_p\) satisfies (\ref{add_condition}) for any element of \(\Pi_n H_n(T_p(\Fp[n]))\).
 \end{lemma}
 
@@ -421,27 +421,48 @@ For clarity of notation, we will often denote the components simply by \(\Delta^
 
 We now employ the algebraic Tate diagonal to understand \(T_p\).
 
-The image of \(H(V)\) via \((\Delta^t_p)_*\) generates \(H(T_pV)\) as a free \(\Fp[u,u^{-1}]\)-module with action
-\[
-u \Delta^t_*(v) = u(\widehat e_{(1-p)|v|} \ot v^{\ot p}) \coloneqq \widehat e_{(1-p)|v|+1} \ot v^{\ot p}.
-\]
-In other words, we have the following.
+%Ring structure%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\begin{lemma}\label{pTate_iso}
-	The map
+%Recall that \(H_*(T_p\Fp) \cong \widehat H^*(\cyc_p;\Fp)\), the Tate cohomology of \(\cyc_p\) with \(\Fp\) coefficients, and so it has a ring structure given by the cup product.
+%For \(p=2\),
+%\[
+%H(T_2\Ftwo) \cong \Ftwo[u,u^{-1}],
+%\]
+%where \(\widehat e_1 \mapsto u\), of degree \(1\), while for an odd prime \(p\),
+%\[
+%H(T_p\Fp) \cong \Fp[u,t,t^{-1}]/(u^2=0),
+%\]
+%where \(\widehat e_1 \mapsto u\), of degree \(1\) and \(\widehat e_2 \mapsto t\), of degree \(2\).
+%
+%The image of \(H(V)\) via \((\Delta^t_p)_*\) generates \(H(T_pV)\) as a free \(H(T_p\Fp)\)-module with action
+%\[
+%\widehat e_q \cdot \Delta^t_*(v) = \widehat e_q\cdot(\widehat e_{(1-p)|v|} \ot v^{\ot p}) \coloneqq \widehat e_{(1-p)|v|+q} \ot v^{\ot p}.
+%\]
+%In other words, we have the following.
+
+\begin{definition}
+	A \defn{\(\Fp\)-linear} functor is a functor \(T \colon \cD(\Fp) \to \cD(\Fp)\) equipped with natural isomorphisms
+	\[
+	T\Fp \ot V \to TV.
+	\]
+\end{definition}
+
+\begin{lemma}\label{Fplinearity}
+	The following map is an isomorphism of graded \(\Fp\)-vector spaces.
 	\[
 	\begin{tikzcd}[row sep=0, column sep=small]
-		\Fp[u,u^{-1}] \ot H(V) \arrow[r] & H(T_pV) \\
-		\hspace*{13pt} u^k \ot v \arrow[r, |->] & u^k \Delta^t_*(v)
+		(\Lambda_V)_* \colon H(T_p\Fp) \ot H(V) \arrow[r] & H(T_pV) \\
+		\hspace*{13pt} \widehat e_i \ot v \arrow[r, |->] & \widehat e_{(1-p)|v|+i} \ot v^{\ot p}.
 	\end{tikzcd}
 	\]
-	is an isomorphism of free \(\Fp[u,u^{-1}]\)-modules.
+
 \end{lemma}
 
 \begin{proof}
-	First, since \(T_p\) is an endofunctor of \(\cD(\Fp)\), and \(V \cong H(V)\) in \(\cD(\Fp)\), we have that
+%	First, note that (\Lambda_V)_*(\widehat e_q \ot v) = \left ((\Delta_p^t)_*(v)\right)[q]. Since we know that \(\Delta_p^t\) is a graded \(\Fp\)-linear map, it is enough to 
+	 First, since \(T_p\) is an endofunctor of \(\cD(\Fp)\), and \(V \cong H(V)\) in \(\cD(\Fp)\), we have that
 	\[
-	T_pV \cong T_pH(V) \cong H(\widehat W_p \otimes_{\cyc_p} H(V)^{\otimes p}). %\martin{This first step is delicate, I am not fully sure that it is true without any extra assumptions. I think \(V\) bounded below is sufficient. In particular, this implies that the spectral sequence in Lemma \cref{spectral_seq} converges at the second page for the case \(M = V^{\ot p}\), which should be true.}
+	T_pV \cong T_pH(V) \cong \widehat W_p \otimes_{\cyc_p} H(V)^{\otimes p}. %\martin{This first step is delicate, I am not fully sure that it is true without any extra assumptions. I think \(V\) bounded below is sufficient. In particular, this implies that the spectral sequence in Lemma \cref{spectral_seq} converges at the second page for the case \(M = V^{\ot p}\), which should be true.}
 	\]
 	Now, \(H(V)\) is a graded \(\Fp\)-vector space, so we can consider a basis \(\set{v_\alpha}_{\alpha \in A}\) for \(H(V)\).
 	Since \(H(V)^{\ot p}\) is a permutation module, we can decompose it into orbits.
@@ -453,18 +474,64 @@ In other words, we have the following.
 	\[
 	\widehat W_p \ot_{\cyc_p} H(V)^{\ot p} \cong \left(\bigoplus_{\alpha \in A} \widehat W_p \ot_{\cyc_p} \Fp\set{v_\alpha^{\ot p}}\right) \oplus \left(\bigoplus_{\text{free orbits}} \widehat W_p\right),
 	\]
-	but \(\widehat W_p\) is acyclic, and \(H(\widehat W_p \ot_{\cyc_p} \Fp) \cong H(T_p\Fp) \cong \Fp[u,u^{-1}]\).
+	but \(\widehat W_p\) is acyclic, and \(H(\widehat W_p \ot_{\cyc_p} \Fp) = H(T_p\Fp)\).
+%	Therefore,
+%	\[
+%	H(T_pV)\cong H(T_p\Fp) \ot \bigoplus_{\alpha\in A}\Fp\{v_\alpha^{\ot p}\}.
+%	\]
+	This means that every homology class in \(H(T_pV)\) is of the form \(\widehat e_q \ot v^{\ot p}\) for some integer \(q\) and \(v\in H(V)\).
 	It is thus clear that the given map is an isomorphism.
 \end{proof}
 
-\begin{lemma}\label{fibre_cofibre}
-	\(T_pV[-1] \cong T_pV\) in \(\cD(\Fp)\).
-\end{lemma}
+\begin{remark}
+	Let \(\Lambda_V \colon T_p\Fp\ot V \to T_pV\) be the morphism in \(\cD(\Fp)\) that is characterised on homology by \((\Lambda_V)_*\) (where we are implicitly identifying \(H(T_p\Fp \ot V)\) with \(H(T_p\Fp) \ot H(V)\) via the Künneth isomorphism).
+	
+	Observe that \((\Lambda_V)_*(\widehat e_i \ot v) = \left ((\Delta_p^t)_*(v)\right)[i]\).
+	Since \(\Delta_p^t\) is a natural transformation, \(\Lambda \colon T_p\Fp \ot - \to T_p\) is a natural isomorphism.
+\end{remark}
+
+\begin{corollary}
+	\(T_p\), together with \(\Lambda\), defines an \(\Fp\)-linear functor .
+\end{corollary}
+
+\begin{definition}
+	A functor \(T \colon \cD(\Fp) \to \cD(\Fp)\) is \defn{additive} if, for any morphisms \(\varphi\), \(\phi \colon V \to V^\prime\),
+	\[
+	T_p (\varphi + \phi) = T_p \varphi + T_p \phi
+	\]
+	as morphisms in \(\cD(\Fp)\).
+\end{definition}
+
+\begin{proposition}
+	\(T_p\) is an additive functor.
+\end{proposition}
 
 \begin{proof}
-	The proof of \cref{pTate_iso} works analogously for \(H(T_pV[-1])\), which means that there are isomorphisms
+	Let us assume that \(V\) is already cofibrant, and let \(\varphi=[f]\), \(\phi=[g]\) for chain maps \(f\), \(g \colon V \to V^\prime\) in \(\Ch(\Fp)\).
+	
+	It is enough to prove that \(T_p\) is additive on homology, that is, that \(\left ((T[f+g]-T[f]-T[g]\right )_*(w)=0\), for every \(w \in H(T_pV)\).
+	By \cref{Fplinearity}, any such \(w\) is of the form \(\widehat e_q \ot v^{\ot p}\), for some integer \(q\) and \(v\in H(V)\).
+	We have,
 	\[
-	H(T_pV[-1]) \cong H(\widetilde W_p \otimes_{\cyc_p} V^{\ot p}) \cong \Fp[u,u^{-1}] \ot H(V) \cong H(\widehat W_p \otimes_{\cyc_p} V^{\ot p}) \cong H(T_pV).
+	\left (T_p([f+g]) - T_p[f] - T_p[g]\right )_*(w) = \widehat e_q \ot (f_*v+g_*v)^{\ot p} - \widehat e_q \ot f_*v^{\ot p} - \widehat e_q \ot g_*v^{\ot p}.
+	\]
+	The remainder of the proof is analogous to the proof of \cref{weakadditivity}, which shows that
+	\[
+	\widehat e_q \ot (f_*v+g_*v)^{\ot p} = \widehat e_q \ot f_*v^{\ot p} + \widehat e_q \ot g_*v^{\ot p},
+	\]
+	since the rest of the summands are norm elements that belong to the acyclic subcomplex of free orbits of \(T_pV\), and so vanish on homology.
+\end{proof}
+
+\begin{proposition}\label{fibre_cofibre}
+	\((T_pV)[-1] \cong T_pV\) in \(\cD(\Fp)\).
+\end{proposition}
+
+\begin{proof}
+	Recall from \cref{TildeHat} the isomorphism \(\Fp^{t\cyc_p}[-1]\cong \Fp^{t\cyc_p}\) characterised on homology by \(\widetilde e_i\mapsto \widehat e_i\).
+	
+	The proof of \cref{Fplinearity} works analogously for \(H(T_pV[-1])\), which means that there are isomorphisms
+	\[
+	H((T_pV)[-1]) = H(\widetilde W_p \otimes_{\cyc_p} V^{\ot p}) \cong \bigoplus_{n}\Fp\{\widetilde e_n\} \ot H(V) \cong  \bigoplus_{n}\Fp\{\widehat e_n\} \ot H(V) \cong H(\widehat W_p \otimes_{\cyc_p} V^{\ot p}) = H(T_pV).
 	\]
 \end{proof}
 
