@@ -1,0 +1,419 @@
+% !TEX root = ../tate.tex
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\subsubsection{Tate multiplications and Steenrod squares}
+%
+%A \defn{Tate multiplication} on \(V\) is a map
+%\[
+%\widehat\mu \colon T_2 V \to V.
+%\]
+%Its \(k^\th\) \defn{Steenrod square} is defined by composing the universal class \(u^k\Delta^t_*\) with \(\widehat\mu_*\).
+%Explicitly,
+%\[
+%\Sq_k^{\widehat\mu} \colon H(V) \xra{\Delta^t_*} H(T_2 V) \xra{u^k} H(T_2 V) \xra{\widehat\mu_*} H(V).
+%\]
+%We say that \(\widehat\mu\) has:
+%\begin{enumerate}
+%	\item The \textit{identity property} if \(\Sq_0^{\widehat\mu} = \id_{H(V)}\),
+%	\item The \textit{instability property} if \(\Sq_k^{\widehat\mu}(v) = 0\) for all \(v \in H(V)\) and \(k < |v|\),
+%	\item The \textit{connectivity property} if \(\Sq_k^{\widehat\mu} = 0\) for all \(k < 0\).
+%\end{enumerate}
+%
+%\subsubsection{Identity and instability}
+%
+%Consider a Tate multiplication \(\widehat\mu\) on \(V\).
+%
+%\begin{lemma}\label{l:identity_property}
+%	\(\widehat\mu\) has the identity property if and only if
+%	\[
+%	\widehat\mu \circ \Delta^t \sim \id_V.
+%	\]
+%\end{lemma}
+%
+%\begin{proof}
+%	By definition,
+%	\[
+%	\Sq_0^{\widehat\mu}=\widehat\mu_* \circ \Delta^t_*=(\widehat\mu\circ\Delta^t)_*.
+%	\]
+%	Thus \(\widehat\mu\) has the identity property if and only if
+%	\[
+%	(\widehat\mu\circ\Delta^t)_*=(\id_V)_*.
+%	\]
+%	Over a field, the derived category of chain complexes is equivalent to the category of graded vector spaces via homology.
+%	Consequently, a morphism in \(\cD(\Ftwo)\) is determined by its induced map on homology.
+%	Therefore the last equality holds if and only if
+%	\[
+%	\widehat\mu\circ\Delta^t \sim \id_V.
+%	\]
+%\end{proof}
+%
+%\begin{lemma}\label{l:instability_factorization}
+%	\(\widehat\mu\) has the instability property if and only if it factors through homotopy orbits:
+%	\[
+%	\begin{tikzcd}[column sep=24pt]
+%		(V^{\ot 2})^{h\cyc_2}[-1] \rar & T_2(V) \arrow[r] \arrow[d, "\widehat\mu"'] &
+%		(V^{\ot 2})_{h\cyc_2} \arrow[dl, dashed, "\mu"] \\
+%		& V. &
+%	\end{tikzcd}
+%	\]
+%\end{lemma}
+%
+%\begin{proof}
+%	Applying \([-,V]_{\cD(\Ftwo)}\) to the distinguished triangle \cref{eq:tate_sequence} gives an exact sequence.
+%	Hence \(\widehat\mu\) factors through the projection
+%	\[
+%	T_2V \to (V^{\ot 2})_{h\cyc_2}
+%	\]
+%	if and only if the composite
+%	\[
+%	(V^{\ot 2})^{h\cyc_2}[-1] \to T_2V \xra{\widehat\mu} V
+%	\]
+%	is null.
+%
+%	Since morphisms in \(\cD(\Ftwo)\) are detected on homology, this composite is null if and only if \(\widehat\mu_*\) vanishes on the image of
+%	\[
+%	H\big((V^{\ot 2})^{h\cyc_2}[-1]\big) \to H(T_2V).
+%	\]
+%	Under the isomorphism of \cref{p:tate_iso}, this image is the subspace spanned by the classes
+%	\[
+%	u^k\Delta^t_*(v)=\widehat x_{k-|v|}\ot v\ot v
+%	\]
+%	with
+%	\[
+%	k-|v|<0.
+%	\]
+%	Equivalently, it is spanned by the classes \(u^k\Delta^t_*(v)\) with \(k<|v|\).
+%
+%	Therefore the composite is null if and only if
+%	\[
+%	\widehat\mu_*\big(u^k\Delta^t_*(v)\big)=0
+%	\]
+%	for all homogeneous \(v\in H(V)\) and all \(k<|v|\).
+%	By definition, this condition is precisely
+%	\[
+%	\Sq_k^{\widehat\mu}(v)=0
+%	\]
+%	for all \(v\) and all \(k<|v|\).
+%\end{proof}
+%
+%\subsubsection{Coefficient sequence and connectivity}
+%
+%Consider the shifted Tate sequence for the coefficient module \(\Ftwo\), tensored with \(V\), where \(\Ftwo^{\ot 2}\cong \Ftwo\) carries the trivial \(\cyc_2\)-action:
+%\[
+%(\Ftwo^{\ot 2})^{h\cyc_2}[-1]\ot V \to T_2(\Ftwo)\ot V \to (\Ftwo^{\ot 2})_{h\cyc_2}\ot V.
+%\]
+%On homology this gives the coefficient sequence
+%\[
+%u^{-1}\Ftwo[u^{-1}]\ot H(V) \to \Ftwo[u,u^{-1}]\ot H(V) \to \Ftwo[u]\ot H(V).
+%\]
+%Here the first term is the negative Tate part, the middle term is the full Tate coefficient module, and the last term is the homotopy-orbit coefficient module.
+%Equivalently, the map
+%\[
+%\Ftwo[u,u^{-1}]\ot H(V) \to \Ftwo[u]\ot H(V)
+%\]
+%is the quotient by the submodule
+%\[
+%u^{-1}\Ftwo[u^{-1}]\ot H(V).
+%\]
+%
+%The isomorphism of \cref{p:tate_iso} identifies
+%\[
+%H(T_2V)
+%\]
+%with the middle term
+%\[
+%\Ftwo[u,u^{-1}]\ot H(V).
+%\]
+%This is a homological identification.
+%We do not assert a canonical equivalence of functors
+%\[
+%T_2(V) \simeq T_2(\Ftwo)\ot V,
+%\]
+%since \(T_2(-)\) is a quadratic functor whereas \(T_2(\Ftwo)\ot -\) is linear.
+%
+%\begin{lemma}\label{l:connectivity_factorization}
+%	\(\widehat\mu\) has the connectivity property if and only if the homology map
+%	\[
+%	\widehat\mu_* \colon H(T_2V) \to H(V)
+%	\]
+%	factors through the coefficient quotient
+%	\[
+%	\Ftwo[u,u^{-1}]\ot H(V) \to \Ftwo[u]\ot H(V)
+%	\]
+%	under the isomorphism of \cref{p:tate_iso}.
+%	Equivalently, there exists a map
+%	\[
+%	\overline\mu_* \colon \Ftwo[u]\ot H(V) \to H(V)
+%	\]
+%	making the diagram
+%	\[
+%	\begin{tikzcd}[column sep=42pt]
+%		\Ftwo[u,u^{-1}]\ot H(V) \arrow[r] \arrow[dr, "\widehat\mu_* \circ \Phi_V"'] &
+%		\Ftwo[u]\ot H(V) \arrow[d, dashed, "\overline\mu_*"] \\
+%		& H(V)
+%	\end{tikzcd}
+%	\]
+%	commute.
+%\end{lemma}
+%
+%\begin{proof}
+%	The kernel of the quotient
+%	\[
+%	\Ftwo[u,u^{-1}]\ot H(V) \to \Ftwo[u]\ot H(V)
+%	\]
+%	is
+%	\[
+%	u^{-1}\Ftwo[u^{-1}]\ot H(V).
+%	\]
+%	Under the isomorphism
+%	\[
+%	\Phi_V \colon \Ftwo[u,u^{-1}]\ot H(V) \xra{\cong} H(T_2V),
+%	\]
+%	this kernel corresponds to the subspace spanned by the classes
+%	\[
+%	u^k\Delta^t_*(v)
+%	\]
+%	with \(k<0\).
+%
+%	Therefore \(\widehat\mu_*\) factors through the quotient if and only if
+%	\[
+%	\widehat\mu_*\big(u^k\Delta^t_*(v)\big)=0
+%	\]
+%	for every homogeneous \(v\in H(V)\) and every \(k<0\).
+%	By definition, this condition is exactly
+%	\[
+%	\Sq_k^{\widehat\mu}(v)=0
+%	\]
+%	for every \(v\in H(V)\) and every \(k<0\).
+%	Thus the factorization condition is equivalent to the connectivity property.
+%\end{proof}
+%
+%
+%\newpage
+
+
+%Throughout this subsection we might need to assume that \(V\) is of finite type, that is, degreewise finite-dimensional.\anibal{Check this for the first lemma.}
+
+\section{Steenrod operations}\label{Steenrod}
+
+\subsection{Universal Steenrod squares and powers}
+
+Recall that \(H_*(T_p\Fp) \cong \widehat H^*(\cyc_p;\Fp)\), the Tate cohomology of \(\cyc_p\) with \(\Fp\) coefficients, and so it has a ring structure given by the cup product.
+For \(p=2\),
+\[
+H(T_2\Ftwo) \cong \Ftwo[u,u^{-1}],
+\]
+where \(\widehat e_1 \mapsto u\), of degree \(1\), while for an odd prime \(p\),
+\[
+H(T_p\Fp) \cong \Fp[u,t,t^{-1}]/(u^2=0),
+\]
+where \(\widehat e_1 \mapsto u\), of degree \(1\) and \(\widehat e_2 \mapsto t\), of degree \(2\).
+
+By \cref{Fplinearity}, the image of \(H(V)\) via \((\Delta^t_2)_*\) generates \(H(T_2V)\) as a free \(\Ftwo[u,u^{-1}]\)-module with action
+\[
+u^k \cdot (\Delta^t_2)_*(v) = u^k \cdot(\widehat e_{-|v|} \ot v \ot v) \coloneqq \widehat e_{-|v|+k} \ot v \ot v,
+\]
+and the image of \(H(V)\) via \((\Delta^t_p)_*\) generates \(H(T_pV)\) as a free \(\Fp[u,t,t^{-1}]/(u^2=0)\)-module with action
+\[
+u^\epsilon t^k \cdot (\Delta^t_p)_*(v) = u^\epsilon t^k \cdot(\widehat e_{(1-p)|v|} \ot v^{\ot p}) \coloneqq \widehat e_{(1-p)|v|+2k+\epsilon} \ot v^{\ot p},
+\]
+for \(\epsilon \in \{0,1\}\).
+
+\martin{If we want \(\beta \Pow_k\) to have degree \(2k(p-1)+1\) as in every reference on Steenrod Powers, then the action should be
+\[
+u^\epsilon t^k \cdot (\Delta^t_p)_*(v) = u^\epsilon t^k \cdot(\widehat e_{(1-p)|v|} \ot v^{\ot p}) \coloneqq \widehat e_{(1-p)|v|+2k(p-1)+\epsilon} \ot v^{\ot p},
+\]
+but I don't see a reason to force this, since it will no longer generate \(H(T_pV)\). The following todo's adapt the subsequent definitions to this other action.
+}
+
+\begin{definition}
+	The \defn{universal \(k^\th\) Steenrod Square} is the natural degree \(k\) map
+	\[
+	u^k (\Delta^t_2)_* \colon H(V) \to H(T_2 V).
+	\]
+	For \(p\) an odd prime and \(\epsilon \in \{0,1\}\), the \defn{universal \((2k+\epsilon)^\th\) Steenrod power} is the natural degree \(2k+\epsilon\) map
+	\[
+	u^\epsilon t^k (\Delta^t_p)_* \colon H(V) \to H(T_p V).
+	\]
+\end{definition}
+
+\martin{Alternative definition:
+\begin{definition}
+	The \defn{universal \(k^\th\) Steenrod Square} is the natural degree \(k\) map
+	\[
+	u^k (\Delta^t_2)_* \colon H(V) \to H(T_2 V).
+	\]
+	For \(p\) an odd prime, the \defn{universal \(k^\th\) Steenrod power} is the natural degree \(2k(p-1)\) map
+	\[
+	t^k (\Delta^t_p)_* \colon H(V) \to H(T_p V),
+	\]
+	and the \defn{universal Bockstein} is the natural degree \(1\) map
+	\[
+	u (\Delta^t_p)_* \colon H(V) \to H(T_p V).
+	\]
+\end{definition}
+}
+
+\subsection{Tate multiplications and Steenrod operations}
+
+\begin{definition}
+	A \defn{\(p\)-Tate multiplication} on \(V\) is a map
+	\[
+	\widehat\mu \colon T_p V \to V.
+	\]
+\end{definition}
+
+\begin{definition}
+	Let \(\widehat \mu\) be a \(p\)-Tate multiplication for \(V\).
+	If \(p=2\), its \(k^\th\) \defn{Steenrod square} is defined by composing the universal \(k^\th\) Steenrod square \(u^k \Delta^t_*\) with \(\widehat\mu_*\).
+	Explicitly,
+	\[
+	\Sq_k^{\widehat\mu} \colon H(V) \xra{\Delta^t_*} H(T_2 V) \xra{u^k} H(T_2 V) \xra{\widehat\mu_*} H(V).
+	\]
+	Analogously, if \(p\) is an odd prime, its \((2k+\epsilon)^\th\) \defn{Steenrod power} is
+	\[
+	\Pow_{2k+\epsilon}^{\widehat\mu} \colon H(V) \xra{\Delta^t_*} H(T_p V) \xra{u^\epsilon t^k} H(T_p V) \xra{\widehat\mu_*} H(V),
+	\]
+	for \(\epsilon\in\{0,1\}\).
+\end{definition}
+%When \(\epsilon = 1\), \(\Pow_{2k+1}\) is denoted \(\beta\Pow_k\).
+
+\martin{Alternative definition:
+\begin{definition}
+	Let \(\widehat \mu\) be a \(p\)-Tate multiplication for \(V\).
+	If \(p=2\), its \(k^\th\) \defn{Steenrod square} is defined by composing the universal \(k^\th\) Steenrod square \(u^k \Delta^t_*\) with \(\widehat\mu_*\).
+	Explicitly,
+	\[
+	\Sq_k^{\widehat\mu} \colon H(V) \xra{\Delta^t_*} H(T_2 V) \xra{u^k} H(T_2 V) \xra{\widehat\mu_*} H(V).
+	\]
+	Analogously, if \(p\) is an odd prime, its \(k^\th\) \defn{Steenrod power} is
+	\[
+	\Pow_{k}^{\widehat\mu} \colon H(V) \xra{\Delta^t_*} H(T_p V) \xra{t^k} H(T_p V) \xra{\widehat\mu_*} H(V).
+	\]
+	and (I don't know how to call this)
+	\[
+	\beta\Pow_{k}^{\widehat\mu} \colon H(V) \xra{\Delta^t_*} H(T_p V) \xra{u t^k} H(T_p V) \xra{\widehat\mu_*} H(V).
+	\]
+\end{definition}
+}
+
+We say that \(\widehat\mu\) has:
+\begin{enumerate}
+	\item The \defn{identity property} if \(\Sq_0^{\widehat\mu} = \id_{H(V)}\) (resp. \(\Pow_{0}^{\widehat\mu}= \id_{H(V)}\)),
+	\item The \defn{instability property} if \(\Sq_k^{\widehat\mu}(v) = 0\) for all \(v \in H(V)\) and \(k < |v|\) (resp. \(\Pow_{k}^{\widehat\mu}=0\)),%(resp. \(\Pow_{k}^{\widehat\mu}=0\) for \(2k< |v|\) and \(\beta\Pow_{k}^{\widehat\mu}=0\) for \(2k+1\)<|v|),
+	\item The \defn{connectivity property} if \(\Sq_k^{\widehat\mu} = 0\) for all \(k < 0\) (resp. \(\Pow_{k}^{\widehat\mu}=0\)),%(resp. \(\Pow_{k}^{\widehat\mu}=0\) and \(\beta\Pow_{k}^{\widehat\mu}=0\)).
+\end{enumerate}
+
+%Observe that the instability property implies the connectivity one, since any $k<0$ will satisfy $k<|v|$ for any $v\in H(V)$.
+
+%\subsubsection{Identity and instability}
+
+%Consider a Tate multiplication \(\widehat\mu\) on \(V\).
+We can characterise these properties by means of Tate sequences.
+
+\begin{lemma}
+	\(\widehat\mu\) has the identity property if and only if
+	\[
+	\widehat\mu \circ \Delta^t_p = \id_V,
+	\]
+	as morphisms in \(\cD(\Fp)\).
+\end{lemma}
+
+\begin{lemma}\label{linstability}
+	\(\widehat\mu\) has the instability property if and only if it factors as follows:
+	\[
+	\begin{tikzcd}[column sep=24pt]
+		(V^{\ot p})^{h\cyc_p}[-1] \rar & T_p(V) \arrow[r] \arrow[d, "\widehat\mu"'] &
+		(V^{\ot p})_{h\cyc_p} \arrow[dl, dashed, "\mu"] \\
+		& V. &
+	\end{tikzcd}
+	\]
+\end{lemma}
+
+%\subsubsection{Coefficients sequence and connectivity}
+
+Consider the shifted Tate sequence for the coefficient module \(\Fp\), tensored with \(V\), where \(\Fp^{\ot p} \cong \Fp\) carries the trivial \(\cyc_p\)-action:
+\[
+(\Fp^{\ot p})^{h\cyc_p}[-1] \ot V \to T_p(\Fp) \ot V \to (\Fp^{\ot p})_{h\cyc_p} \ot V.
+\]
+%On homology this sequence identifies with
+%\[
+%u^{-1}\Fp[u^{-1}] \ot H(V) \to \Fp[u,u^{-1}] \ot H(V) \to \Fp[u] \ot H(V)
+%\]
+%or, more sugestively,
+%\[
+%H(V; H^{\bullet-1}(\cyc_p)) \to H(V; \widehat H_{\bullet}(\cyc_p)) \to H(V; H_{\bullet}(\cyc_p)).
+%\]
+Recall from \cref{Fplinearity} that the middle term is isomorphic to \(H(T_p V)\).%redundant with what follows, needs adjustment.
+
+\begin{lemma}\label{lconnectivity}
+	A Tate multiplication \(\widehat\mu\) on \(V\) has the connectivity property if and only if it factors as follows:
+	\[
+	\begin{tikzcd}[column sep=24pt]
+		(\Fp^{\ot p})^{h\cyc_p}[-1] \ot V \rar &
+		T_p(\Fp) \ot V \arrow[r] &
+		(\Fp^{\ot p})_{h\cyc_p} \ot V. \arrow[dashed, ddl]\\
+		& T_p(V) \dar["\widehat\mu"] \uar["\cong"]& \\
+		& V. &
+	\end{tikzcd}
+	\]
+\end{lemma}
+
+\begin{remark}
+	Let us compare the Tate sequences that appear in \cref{linstability} and \cref{lconnectivity}.
+	Observe that the middle terms of both sequences are isomorphic by \cref{Fplinearity}.
+	Recall that the proof relied on the decomposition of \(H(V)^{\otimes p}\) into trivial orbits and free orits, which lead to the isomorphism
+	\[
+	T_pV \cong \widehat W_p \ot_{\cyc_p} H(V)^{\ot p} \cong \left(\bigoplus_{\alpha \in A} \widehat W_p \ot_{\cyc_p} \Fp\set{v_\alpha^{\ot p}}\right) \oplus \left(\bigoplus_{\text{free orbits}} \widehat W_p\right),
+	\]
+	for \(A\) a basis of \(H(V)\).
+
+	Analogously, we have the following isomorphisms.\martin{is this the appropiate way for coding this? Or should there be some text between the displays?}
+	\[
+	(V^{\otimes p})_{h\cyc_p} \cong W_p \ot_{\cyc_p} H(V)^{\ot p} \cong \left(\bigoplus_{\alpha \in A} W_p \ot_{\cyc_p} \Fp\set{v_\alpha^{\ot p}}\right) \oplus \left(\bigoplus_{\text{free orbits}} W_p\right),
+	\]
+	\[
+	(V^{\otimes p})^{h\cyc_p} \cong W_p^\vee \ot_{\cyc_p} H(V)^{\ot p} \cong \left(\bigoplus_{\alpha \in A} W_p^\vee \ot_{\cyc_p} \Fp\set{v_\alpha^{\ot p}}\right) \oplus \left(\bigoplus_{\text{free orbits}} W_p^\vee \right).
+	\]
+	Passing to homology we have \martin{Perhaps we need to use \(H(V)^{(p)}\) (Federico's dilated complex) instead of \(H(V)\), because if \(|v|>0\), then the mapping \(e_0 \otimes v \mapsto u^{-|v|} \otimes v \otimes v\) does not land in \(\Fp[u] \otimes H(V)\), while there wouldn't be any problem with  \(e_0 \otimes v \mapsto u^{0} \otimes \vec v\in \Fp[u] \otimes H(V)^{(p)}\).}
+	\[
+	H((V^{\otimes p})_{h\cyc_p}) \cong \left (\bigoplus_{n \geq 0} \Fp\{e_n\} \otimes H(V) \right )\oplus \left(\bigoplus_{\text{free orbits}} \Fp \right),
+	\]
+	\[
+	H((V^{\otimes p})^{h\cyc_p}) \cong \left (\bigoplus_{n \geq 0} \Fp\{e_n^\vee\}\otimes H(V) \right ) \oplus \left(\bigoplus_{\text{free orbits}} \Fp \right).
+	\]
+Thus, there are inclusion maps
+	\[
+	\bigoplus_{n \geq 0} \Fp\{e_n\} \otimes H(V) \hookrightarrow H((V^{\otimes p})_{h\cyc_p}) \quad \text{and} \quad \bigoplus_{n \geq 0} \Fp\{e_n^\vee\}\otimes H(V) \hookrightarrow H((V^{\otimes p})^{h\cyc_p}),
+	\]
+	which charcaterize, respectively, maps that fit in the following (a priori not commutative \martin{A posteriori commutative I believe.}) diagram.
+		\begin{center}
+		\begin{tikzpicture}
+			\node (A) at (-6,1){\(T_p V\)};
+			\node (a) at (-6,-1){\(T_p(\Fp) \ot V\)};
+			\node (B) at (-2,1){\((V^{\ot p})_{h\cyc_p}\)};
+			\node (b) at (-2,-1){\((\Fp^{\ot p})_{h\cyc_p} \ot V\)};
+			\node (C) at (2,1){\((V^{\ot p})^{h\cyc_p}\)};
+			\node (c) at (2,-1){\((\Fp^{\ot p})^{h\cyc_p} \ot V\)};
+			\node (D) at (6,1){\(T_p V\)};
+			\node (d) at (6,-1){\(T_p(\Fp) \ot V\)};
+			%
+			\draw[->] (A)--(B);
+			\draw[->] (a)--(b);
+			\draw[->] (B)--node[above]{\(Nm\)}(C);
+			\draw[->](b)--node[above]{\(Nm\ot \id\)}(c);
+			\draw[->] (C)--(D);
+			\draw[->] (c)--(d);
+			\draw[->](a)--node[right]{\(\cong\)}(A);
+			\draw[->](b)--(B);
+			\draw[->](c)--(C);
+			\draw[->](d)--node[right]{\(\cong\)}(D);
+		\end{tikzpicture}
+	\end{center}
+\end{remark}
+
+
+
+
