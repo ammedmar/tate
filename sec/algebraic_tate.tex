@@ -17,8 +17,13 @@ That is,
 	\[
 	\cD(\Fp) \xra{- \otimes \overset{p}{\cdots} \otimes -} \cD(\Fp[\cyc_p]) \xra{(-)^{t\cyc_p}} \cD(\Fp).
 	\]
-	Explicitly, \(T_pV = (V^{\ot p})^{t\cyc_p}\) is the \(\cyc_p\)-Tate construction of \(V^{\otimes p}\), with the \(\cyc_p\)-action described above.
-	\end{definition}
+	More concretely, \(T_pV = (V^{\ot p})^{t\cyc_p}\) is the \(\cyc_p\)-Tate construction of \(V^{\otimes p}\), with the \(\cyc_p\)-action described above, while \(T_p\varphi = (\varphi^{\ot p})^{t\cyc_p}\) for a morphism \(\varphi\) in \(\cD(\Fp)\).
+\end{definition}
+
+Using the model \(\widehat W_p \ot_{\cyc_p} V^{\ot p} \cong T_p V\), if \(\varphi=[f]\), we can characterise \(T_p \varphi\) on homology by \((T_p \varphi)_* = \id \ot (f_*)^{\ot p}\).% that is,
+%\[
+%(T_p\varphi)_*[\widehat e_q \ot (v_1 \ot \cdots \ot v_p)] = [\widehat e_q \ot (f_*v_1 \ot \cdots \ot f_*v_p)].
+%\]
 
 \begin{example}
 	Evaluating in \(V = \Fp\), we obtain \(T_p\Fp = (\Fp^{\otimes p})^{t\cyc_p} \cong \Fp^{t\cyc_p}\cong \bigoplus_{i} \Fp\{\widehat e_i\}\).
@@ -117,7 +122,7 @@ Namely, the one consisting of \(\bZ\)-tuples \((\dots, w_{-1}, w_0, w_1,\dots)\)
 \]
 defines an actual graded \(\Fp\)-linear map \(H(V) \to H(TV)\).
 
-More concretely, the condition that needs to hold is that, for any \([x]\) and \([y]\) in \(H_n(V)\),
+Explicitly, the condition that needs to hold is that, for any \([x]\) and \([y]\) in \(H_n(V)\),
 \[
 (\alpha_V)_*([x]+[y]) = (T[f_{x+y}])_*(w_n) = (T([f_x]+[f_y]))_*(w_n)
 \]
@@ -136,9 +141,9 @@ Observe that, if \(T\) is an additive functor, this is satisfied for any element
 \end{lemma}
 
 \begin{proof}
-	First, note that the only \(n\)-cycle of \(\widehat W \ot_{\cyc_p} (\Fp[n])^{\ot p}\) is \(\widehat e_{(1-p)n} \ot (1[n])^{\ot p}\) (up to scalar), so
+	First, note that the only \(n\)-cycle of \(\widehat W_p \ot_{\cyc_p} (\Fp[n])^{\ot p}\) is \(\widehat e_{(1-p)n} \ot (1[n])^{\ot p}\) (up to scalar), so
 	\[
-	H_n(T_p(\Fp[n])) = H_n (\widehat W \ot_{\cyc_p} (\Fp[n])^{\ot p}) = \Fp\{\widehat e_{(1-p)n} \ot (1[n])^{\ot p}\}.
+	H_n(T_p(\Fp[n])) = H_n (\widehat W_p \ot_{\cyc_p} (\Fp[n])^{\ot p}) = \Fp\{\widehat e_{(1-p)n} \ot (1[n])^{\ot p}\}.
 	\]
 	
 	Thus, let \(w_n = a_n \left (\widehat e_{(1-p)n} \ot (1[n])^{\ot p} \right )\), for some \(a_n\in \Fp\), and \([x]\), \([y] \in H(V)\).
@@ -166,9 +171,9 @@ Observe that, if \(T\) is an additive functor, this is satisfied for any element
 %\end{corollary}
 %
 %\begin{proof}
-%	The only \(n\)-cycle of \(\widehat W \ot_{\cyc_p} (\Fp[n])^{\ot p}\) is \(\widehat e_{(1-p)n} \ot (1[n])^{\ot p}\) (up to nonzero scalar), so
+%	The only \(n\)-cycle of \(\widehat W_p\ot_{\cyc_p} (\Fp[n])^{\ot p}\) is \(\widehat e_{(1-p)n} \ot (1[n])^{\ot p}\) (up to nonzero scalar), so
 %	\[
-%	H_n(T_p(\Fp[n])) = H_n (\widehat W \ot_{\cyc_p} (\Fp[n])^{\ot p}) = \Fp\{\widehat e_{(1-p)n} \ot (1[n])^{\ot p}\} \cong \Fp
+%	H_n(T_p(\Fp[n])) = H_n (\widehat W_p\ot_{\cyc_p} (\Fp[n])^{\ot p}) = \Fp\{\widehat e_{(1-p)n} \ot (1[n])^{\ot p}\} \cong \Fp
 %	\]
 %\end{proof}
 %We will show that, up to scalar multiplication, there is only one algebraic Tate diagonal.
@@ -197,7 +202,7 @@ We are interested in algebraic Tate diagonals that have additional properties, n
 \subsection{Stability}
 
 \begin{definition}
-	An algebraic Tate diagonal is \defn{stable} if \(\sigma \circ \alpha_{V[1]}=(\alpha_V)[1]\) for every \(V\), where \(\sigma \colon T_p(V[1])\to (T_pV)[1]\) is the isomorphism from \cref{suspension}.\martin{Other names could be exact or enriched.}
+	We say that an algebraic Tate diagonal is \defn{stable} if \(\sigma \circ \alpha_{V[1]}=(\alpha_V)[1]\) for every \(V\), where \(\sigma \colon T_p(V[1])\to (T_pV)[1]\) is the isomorphism from \cref{suspension}.\martin{Other names could be exact or enriched.}
 \end{definition}
 
 \begin{lemma}\label{stability}
@@ -441,7 +446,7 @@ We now employ the algebraic Tate diagonal to understand \(T_p\).
 %In other words, we have the following.
 
 \begin{definition}
-	A \defn{\(\Fp\)-linear} functor is a functor \(T \colon \cD(\Fp) \to \cD(\Fp)\) equipped with natural isomorphisms
+	An \defn{\(\Fp\)-linear} functor is a functor \(T \colon \cD(\Fp) \to \cD(\Fp)\) equipped with natural isomorphisms
 	\[
 	T\Fp \ot V \to TV.
 	\]
@@ -462,7 +467,7 @@ We now employ the algebraic Tate diagonal to understand \(T_p\).
 %	First, note that (\Lambda_V)_*(\widehat e_q \ot v) = \left ((\Delta_p^t)_*(v)\right)[q]. Since we know that \(\Delta_p^t\) is a graded \(\Fp\)-linear map, it is enough to 
 	 First, since \(T_p\) is an endofunctor of \(\cD(\Fp)\), and \(V \cong H(V)\) in \(\cD(\Fp)\), we have that
 	\[
-	T_pV \cong T_pH(V) \cong \widehat W_p \otimes_{\cyc_p} H(V)^{\otimes p}. %\martin{This first step is delicate, I am not fully sure that it is true without any extra assumptions. I think \(V\) bounded below is sufficient. In particular, this implies that the spectral sequence in Lemma \cref{spectral_seq} converges at the second page for the case \(M = V^{\ot p}\), which should be true.}
+	T_pV \cong T_pH(V) \cong \widehat W_p \otimes_{\cyc_p} H(V)^{\otimes p}. \martin{WARNING This first step is delicate, I am not fully sure that it is true without any extra assumptions. I think \(V\) bounded below is sufficient, \(V\) of finite type may also work. In particular, this implies that the spectral sequence in Lemma \cref{spectral_seq} converges at the second page for the case \(M = V^{\ot p}\), which should be true with the appropriate assumptions on \(V\). Also, having troubles with this step might mean that \(\widehat W \ot_{\cyc_p} V^{\ot p}\) is not a model of \(T_p V\) when \(V\) does not satisfy those required assumptions.}
 	\]
 	Now, \(H(V)\) is a graded \(\Fp\)-vector space, so we can consider a basis \(\set{v_\alpha}_{\alpha \in A}\) for \(H(V)\).
 	Since \(H(V)^{\ot p}\) is a permutation module, we can decompose it into orbits.
@@ -491,7 +496,7 @@ We now employ the algebraic Tate diagonal to understand \(T_p\).
 \end{remark}
 
 \begin{corollary}
-	\(T_p\), together with \(\Lambda\), defines an \(\Fp\)-linear functor .
+	\(T_p\), equipped with \(\Lambda\), becomes an \(\Fp\)-linear functor.
 \end{corollary}
 
 \begin{definition}
@@ -502,7 +507,7 @@ We now employ the algebraic Tate diagonal to understand \(T_p\).
 	as morphisms in \(\cD(\Fp)\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{additivity}
 	\(T_p\) is an additive functor.
 \end{proposition}
 
@@ -527,7 +532,7 @@ We now employ the algebraic Tate diagonal to understand \(T_p\).
 \end{proposition}
 
 \begin{proof}
-	Recall from \cref{TildeHat} the isomorphism \(\Fp^{t\cyc_p}[-1]\cong \Fp^{t\cyc_p}\) characterised on homology by \(\widetilde e_i\mapsto \widehat e_i\).
+	Recall from \cref{TildeHat} the isomorphism \(\Fp^{t\cyc_p}[-1]\cong \Fp^{t\cyc_p}\), characterised on homology by \(\widetilde e_i\mapsto \widehat e_i\).
 	
 	The proof of \cref{Fplinearity} works analogously for \(H(T_pV[-1])\), which means that there are isomorphisms
 	\[
@@ -538,7 +543,7 @@ We now employ the algebraic Tate diagonal to understand \(T_p\).
 \begin{corollary}
 	\(T_pV\) fits in the following fibre-cofibre sequence. % whats the appropiate name for this?
 	\[
-	\cdots \to (V^{\ot p})^{h\cyc_p}[-1] \to T_pV \to (V^{\ot p})_{h\cyc_p} \overset{Nm}\longrightarrow (V^{\ot p})^{h\cyc_p} \to T_pV \to \cdots
+	\cdots \xra{Nm[-1]} (V^{\ot p})^{h\cyc_p}[-1] \to T_pV \to (V^{\ot p})_{h\cyc_p} \xra{Nm} (V^{\ot p})^{h\cyc_p} \to T_pV \to (V^{\ot p})_{h\cyc_p}[1] \xra{Nm[1]} \cdots
 	\]
 \end{corollary}
 
