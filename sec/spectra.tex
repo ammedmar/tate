@@ -39,22 +39,23 @@ This allows them to define
 
 \subsection{\(\sH\Fp\)-modules}\label{HFpmod}
 
-The derived category \(\cD(\Fp)\) is equivalent to the subcategory \(\sH\Fp\text{-}\Mod \subset \Sp\) of \(\sH\Fp\)-modules, or \(\sH\Fp\)-linear spectra, via the Eilemberg-MacLane functor
+The derived category \(\cD(\Fp)\) can be seen as a stable \(\infty\)-category equivalent to the subcategory \(\sH\Fp\text{-}\Mod \subset \Sp\) of \(\sH\Fp\)-modules, or \(\sH\Fp\)-linear spectra, via the Eilemberg-MacLane functor
 \[
 \sH \colon \cD(\Fp) \longrightarrow \sH\Fp\text{-}\Mod,
 \]
 that sends a chain complex \(V\) in \(\cD(\Fp)\) to the spectrum \(\sH V = \bigvee_i X_i\), where each \(X_i\) is the Eilemberg-MacLane spectrum with \(\pi_i X_i = H_i(V)\) and \(\pi_jX_i = 0\) if \(i \neq j\).\martin{Or is it better to say \(\sH V = \bigvee_i \Sigma^i\sH(H_i(V))\)? The thing is that \(\sH\) is used to define \(\sH\).}
-On the other direction, the functor
+On the other direction, the composite
 \[
-\pi_* \colon \sH\Fp\text{-}\Mod \longrightarrow \cD(\Fp)
+\sH\Fp\text{-}\Mod \xra{U} \Sp \xra{\pi_*} \cD(\Fp)
 \]
-takes a \(\sH\Fp\)-module \(X\) to the chain complex with \(\pi_i(X)\) in degree \(i\) and zero differential.
+takes an \(\sH\Fp\)-module \(X\) to the chain complex with \(\pi_i(X)\) in degree \(i\) and zero differential.
+Here \(U\) is the forgetful functor and \(\pi_*\) denotes \(\bigoplus_i\pi_i(-)[i]\).
 
 \(\sH\) is a strong symmetric monoidal functor with respect to the tensor products \(\ot_\Fp\) of \(\cD(\Fp)\) and \(\ot_{\sH\Fp}\) of \(\sH\Fp\text{-}\Mod\), that is, there is an isomorphism
 \[
 \sH V \ot_{\sH\Fp} \sH V \xra{\cong} \sH(V \ot_\Fp V).
 \]
-Also, the forgetful functor \(\sH\Fp\text{-}\Mod \to \Sp\) has a lax symmetric monoidal structure given by the canonical projection
+Also, the forgetful functor \(U \colon \sH\Fp\text{-}\Mod \to \Sp\) has a lax symmetric monoidal structure given by the canonical projection
 \[
 \sH V \wedge_{\bS} \sH V \to \sH V \ot_{\sH\Fp} \sH V.
 \]
@@ -63,7 +64,7 @@ Their composition induces a (natural) map in \(\sH\Fp\text{-}\Mod\) that Nikoula
 \[
 \can \colon T_p^{\Sp}(\sH V) = (\sH V \wedge_{\bS} \overset{p}{\cdots} \wedge_{\bS} \sH V)^{t\cyc_p} \longrightarrow \left(\sH(V \ot_\Fp \overset{p}{\cdots} \ot_\Fp V)\right)^{t\cyc_p}.
 \]
-Furthermore, both \(\sH\) and the forgetful functor preserve all limits and colimits, so the Tate construction in spectra is compatible to the algebraic version:
+Furthermore, both \(\sH\) and \(U\) preserve all limits and colimits, so the Tate construction in spectra is compatible to the algebraic version:
 \[
 \left(\sH(V \ot_\Fp \overset{p}{\cdots} \ot_\Fp V)\right)^{t\cyc_p} \cong \sH\left((V \ot_\Fp \overset{p}{\cdots} \ot_\Fp V)^{t\cyc_p}\right) = \sH(T_pV),
 \]
@@ -71,15 +72,15 @@ thus, we will instead write \(\can \colon T_p^{\Sp}(\sH V) \to \sH(T_pV)\).
 
 \subsection{Ring spectra}
 
-Recall that a unitary and commutative ring spectrum (or just a \(\bE_\infty\)-ring spectrum) \(X\) is a \(\bE_\infty\)-algebra in \(\Sp\).
+Recall that a unitary and commutative ring spectrum (or just an \(\bE_\infty\)-ring spectrum) \(X\) is a \(\bE_\infty\)-algebra in \(\Sp\).
 We denote its corresponding homotopy commutative multiplication by \(m_X^{\Sp}\).
 If we equip \(X\) with the trivial \(\cyc_p\)-action, and \(X \wedge \overset{p}{\cdots} \wedge X\) with the \(\cyc_p\)-action given by cyclically permuting the factors, then \(m_X^{\Sp} \colon X^{\wedge p} \to X\) is a \(\cyc_p\)-equivariant map of \(\bE_\infty\)-ring spectra.
 
 \begin{example}\label{ecan}
-	Let \(A\) be a unital and commutative algebra over \(\Fp\) with multiplication \(m_A\). Then, \(\sH A\) is a \(\bE_\infty\)-ring spectrum, since \(m_A\) induces via \(\sH\) a map \(m_{\sH A}^{\sH \Fp} \colon \sH A \ot_{\sH \Fp} \sH A \to \sH A\), and precomposition with the canonical projection gives \(m_{\sH A}^{\Sp}\).
+	Let \(A\) be a unital and commutative algebra over \(\Fp\) with multiplication \(m_A\). Then, \(\sH A\) is an \(\bE_\infty\)-ring spectrum, since \(m_A\) induces via \(\sH\) a map \(m_{\sH A}^{\sH \Fp} \colon \sH A \ot_{\sH \Fp} \sH A \to \sH A\), and precomposition with the canonical projection gives \(m_{\sH A}^{\Sp}\).
 	
 	
-	Taking \(A = \Fp\), we have the following commutative diagram that will be used in \cref{rnonlinearity}.	
+	Taking \(A = \Fp\), we have the following commutative diagram that will be used in \cref{TSp_induces_identity}.	
 	\begin{center}
 		\begin{tikzpicture}
 			\node (0) at (-5,3){\(T_p^{\Sp}(\sH \Fp)\)};
@@ -126,10 +127,10 @@ As an application of the spectral Tate diagonal, in [Nikoluas-Scholze, \S IV], t
 	\]
 \end{definition}
 
-By further exploring properties of the spectral Tate diagonal, they reach the conclusion that the tate valued Frobenius factors as a \(\bE_\infty\)-map through homotopy fixed points \((X^{t\cyc_p})^{h\Fp^\times}\), and give the following theorem.
+By further exploring properties of the spectral Tate diagonal, they reach the conclusion that the Tate valued Frobenius factors as a \(\bE_\infty\)-map through homotopy fixed points \((X^{t\cyc_p})^{h\Fp^\times}\), and give the following theorem.
 
 \begin{theorem}[Nikolaus-Scholze, IV.1.15]\label{Tfrobenius}
-	The tate valued Frobenius \(\varphi_{\sH \Fp} \colon \sH \Fp \to (\sH \Fp^{t\cyc_p})^{h\Fp^\times}\) is given as a map of spectra by the product of all Steenrod squares
+	The Tate valued Frobenius \(\varphi_{\sH \Fp} \colon \sH \Fp \to (\sH \Fp^{t\cyc_p})^{h\Fp^\times}\) is given as a map of spectra by the product of all Steenrod squares
 	\[
 	\Sq^i \colon \sH \Ftwo \to \sH \Ftwo[i], \quad i\geq 0,
 	\]
@@ -143,21 +144,77 @@ By further exploring properties of the spectral Tate diagonal, they reach the co
 	\]
 	for \(p\) odd, where \(\beta\) denotes de Bockstein.
 	
-	The Tate valued Frobenius \(\varphi_{\sH \bZ} \colon \sH \bZ \to (\sH \bZ^{t\cyc_p})^{h\Fp^\times}\) is given by the product over all \(\Sq^{2i} r\) for \(p=2\) and by the product over all \(\Pow^i r\) for odd \(p\), where \(r \colon \sH \bZ\to \sH \Fp\).
+	The Tate valued Frobenius \(\varphi_{\sH \bZ} \colon \sH \bZ \to (\sH \bZ^{t\cyc_p})^{h\Fp^\times}\) is given by the product over all \(\Sq^{2i} r\) for \(p=2\) and by the product over all \(\Pow^i r\) for odd \(p\), where \(r \colon \sH \bZ\to \sH \Fp\) is the reduction modulo \(p\).
 \end{theorem}
 
 \subsection{Relation with the algebraic Tate diagonal}
 
 In this section we will show that the spectral Tate diagonal  \(\Delta_p^{t,\Sp}\) from \cref{dspectraltate} induces the algebraic Tate diagonal \(\Delta^t_p\).
+
 The composite
 \[
-\sH V\xra{\Delta_p^{t,\Sp}} (\sH V \wedge_{\bS} \overset{p}{\cdots} \wedge_{\bS} \sH V)^{t\cyc_p} \xra{\can} \sH\left((V \ot_\Fp \overset{p}{\cdots} \ot_\Fp V)^{t\cyc_p}\right) = \sH (T_pV)
+\sH V\xra{\Delta_{p, \sH V}^{t,\Sp}} (\sH V \wedge_{\bS} \overset{p}{\cdots} \wedge_{\bS} \sH V)^{t\cyc_p} \xra{\can} \sH\left((V \ot_\Fp \overset{p}{\cdots} \ot_\Fp V)^{t\cyc_p}\right) = \sH (T_pV)
 \]
 is a map in \(\Sp\) that is natural with respect to \(\sH\Fp\)-linear maps, and so, it induces via \(\pi_*\) a homomorphism \(H_*(V)\to H_*(T_p V)\), natural with respect to graded \(\Fp\)-linear maps.
-It is reasonable to ask whether this homomorphism is an algebraic Tate diagonal, that is, if it is an actual nonzero map in \(\cD(\Fp)\).
+Thus, it characterises a natural map \(V \to T_p V\) in \(\cD(\Fp)\), that is, an algebraic Tate diagonal.
+Explicitly, define \(\alpha^t_p \colon \id \to T_p\) as the algebraic Tate diagonal characterised on homology by
+\[
+(\alpha^t_{p,V})_* \coloneqq \pi_*(\can \circ \Delta^{t,\Sp}_{p, \sH V}).
+\]
+We want to prove that \(\alpha^t_p\) is precisely \(\Delta^t_p\).
+%It is reasonable to ask whether this homomorphism is an algebraic Tate diagonal, that is, if it characterises an actual natural map \(V \to T_p V\) in \(\cD(\Fp)\).
 
-\begin{lemma}
-	\(\pi_0(\can \circ \Delta_p^{t,\Sp}(\Fp)) \colon \Fp \to H_0(T_p\Fp)\) is the identity \(\Fp \to \Fp\).
+\begin{lemma}\label{alpha_stable}
+	\(\alpha_p^t\) is stable.
+\end{lemma}
+
+\begin{proof}
+	Recall that \(\Sigma \sH V \cong \sH (V[1])\), and consider the following diagram in \(\Sp\), where the middle vertical arrow is given by exactness of \(T_p^{\Sp}\).
+	\begin{center}
+		\begin{tikzpicture}
+			\node (a) at (-5,1){\(\Sigma \sH V\)};
+			\node (1) at (-5,-1){\(\Sigma \sH V\)};
+			\node (b) at (-1,1){\(T_p^{\Sp}(\Sigma \sH V)\)};
+			\node (2) at (-1,-1){\(\Sigma (T_p^{\Sp} \sH V)\)};
+			\node (c) at (2,1){\(T_p^{\Sp}(\sH (V[1]))\)};
+			\node (3) at (2,-1){\(\Sigma \sH (T_pV)\)};
+			\node (d) at (5, 1){\(\sH (T_p(V[1]))\)};
+			\node (4) at (5,-1){\(\sH ((T_pV)[1])\)};
+			
+			%
+			\draw[->] (a)--node[above]{\(\Delta_{p,\Sigma\sH V}^{t,\Sp}\)}(b);
+			\draw[->] (1)--node[above]{\(\Sigma\Delta_{p,\sH V}^{t,\Sp}\)}(2);
+			\draw[->] (b)--node[above]{\(\cong\)}(c);
+			\draw[->](2)--node[above]{\(\Sigma \can\)}(3);
+			\draw[double, double distance=2pt](a)--(1);
+			\draw[->](b)--node[right]{\(\cong\)}(2);
+			\draw[->](c)--node[above]{\(\can\)}(d);
+			\draw[->](3)--node[above]{\(\cong\)}(4);
+			\draw[->](d)--node[right]{\(\sH \sigma\)}(4);
+		\end{tikzpicture}
+	\end{center}
+	By definition, \(\Delta_p^{t,\Sp}\) is a natural transformation between exact functors, so the left square commutes.
+	It is clear that the right rectangle also commutes, which makes the diagram commutative.
+	Applying the functor \(\pi_*\) to the exterior rectangle yields the following commutative diagram, that describes the stability of \(\alpha_p^t\).
+		\begin{center}
+		\begin{tikzpicture}
+			\node (a) at (-5,1){\(V[1]\)};
+			\node (1) at (-5,-1){\(V[1]\)};
+			\node (b) at (5, 1){\(T_p(V[1])\)};
+			\node (2) at (5,-1){\((T_pV)[1]\)};
+			
+			%
+			\draw[->] (a)--node[above]{\(\alpha_{p,V[1]}^t\)}(b);
+			\draw[->] (1)--node[above]{\((\alpha_{p, V}^t)[1]\)}(2);
+			\draw[double, double distance=2pt](a)--(1);
+			\draw[->](b)--node[right]{\(\sigma\)}(2);
+		\end{tikzpicture}
+	\end{center}
+\end{proof}
+
+
+\begin{lemma}\label{TSp_induces_identity}
+	\((\alpha_{p, \Fp}^t)_* \colon \Fp \to H_0(T_p\Fp)\) is the map \(1 \mapsto \widehat e_0 \ot 1^{\ot p}\).
 \end{lemma}
 
 \begin{proof}
@@ -171,7 +228,7 @@ It is reasonable to ask whether this homomorphism is an algebraic Tate diagonal,
 			\node (HFT1) at (5,1){\((\sH \Fp)^{t\cyc_p}\)};
 			\node (HFT2) at (5,-1){\(\sH (\Fp^{t\cyc_p})\)};
 			%
-			\draw[->] (HF1)--node[above]{\(\Delta_p^{t,\Sp}(\sH \Fp)\)}(THFF);
+			\draw[->] (HF1)--node[above]{\(\Delta_{p,\sH \Fp}^{t,\Sp}\)}(THFF);
 			%\draw[->] (HF2)--node[above]{\(\sH(\Delta_p^t)\)}(HFFT);
 			\draw[->] (THFF)--node[above]{\((m_{\sH \Fp}^{\Sp})^{t\cyc_p}\)}(HFT1);
 			\draw[->](HFFT)--node[above]{\(\sH \left ((m_{\Fp})^{t\cyc_p}\right )\)}node[below]{\(\cong\)}(HFT2);
@@ -182,22 +239,31 @@ It is reasonable to ask whether this homomorphism is an algebraic Tate diagonal,
 	\end{center}
 	
 	The upper row is the Tate valued Frobenius \(\varphi_{\sH \Fp}\), which induces on \(\pi_0\) the operation \(\Sq^0\) for \(p=2\) and \(\Pow^0\) for odd \(p\) by \cref{Tfrobenius}.
-	In both cases the induced homomorphism is the identity \(\Fp\to \Fp\).
-\end{proof}
-
-Thus, by \cref{DFpclassification}, we conclude:
-
-\begin{corollary}
-	There exists \(a\in\Fp^\times\) such that \(\pi_*(\can \circ \Delta_p^{t,\Sp}(\Fp)) = a \Delta_p^t\) as natural transformations \(\id_{\Fp}\to T_p\).\martin{I think I can show that \(a\) must be \(1\) using monoidality.}
-\end{corollary}
-
-\begin{remark}\label{rnonlinearity}
+	In both cases, the induced homomorphism is the identity \(\Fp\to \Fp \cong \Fp\{\widehat e_0\}\). This gives the result, since \((m_{\Fp}^{t\cyc_p})_*\) is precisely the isomorphism \(\widehat e_n \ot 1^{\ot p} \mapsto \widehat e_n\).
+	\end{proof}
+	
+\begin{remark}%Revise
 	Notice that \(\can \circ \Delta_p^{t,\Sp}\) is not \(\sH \Fp\)-linear, as the above diagram shows, since the upper row is the Frobenius \(\varphi_{\sH \Fp}\), and a consequence of \cref{Tfrobenius} is that it is not \(\sH \Fp\)-linear.
 	
 	This implies that there is no \(a\in\Fp^\times\) such that \(\can \circ a \Delta_p^{t,\Sp} = \sH(\Delta^t_p)\), for \(\can \circ \Delta_p^{t,\Sp}\) is a map in \(\Sp\) but not in \(\sH \Fp\text{-}\Mod\).
 	Nevertheless, \(\pi_*(\can \circ \Delta_p^{t,\Sp}(\Fp))\) is indeed a map \(\Fp \to T_p\Fp\) in \(\cD(\Fp)\). 
 \end{remark}
-\begin{remark}
+
+%Thus, by \cref{DFpclassification}, we conclude:
+
+\begin{proposition}
+	\(\alpha_p^t\) is the algebraic Tate diagonal \(\Delta_p^t\).
+\end{proposition}
+	\begin{proof}\martin{Maybe it is better to use monoidality instead of \cref{TSp_induces_identity}, although this is sufficient and more straightforward.}
+		By \cref{classification}, we only need to show that \(\alpha_p^t=(\dots, a_{-1}, a_0, a_1,\dots)\), satisfies \(a_n=1\) for all \(n\), which is the definition of the algebraic Tate diagonal \(\Delta_p^t\).
+		
+	\cref{TSp_induces_identity} means that \(a_0=1\), and \(\alpha_p^t\) is stable by \cref{alpha_stable}, which implies that \(a_n=a_0\) for all \(n\), as we saw in \cref{stability}.%Rephrase this
+	\end{proof}
+
+
+
+
+\begin{remark}\martin{move to appendix: No-go theorem}
 	Let \(T_p^\bZ\) denote the endofunctor of \(\cD(\bZ\)) given by \(T_p^\bZ(C)= (C\ot_{\bZ} \overset{p}{\cdots} \ot_{\bZ} C)^{t\cyc_p}\).
 	Theorem III.1.10 in [Nikolaus-Scholze] states the following.\martin{what is the right way of quoting the theorem if we are about to say that it is not yet a theorem?}
 	\begin{quote}
