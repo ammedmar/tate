@@ -43,7 +43,7 @@ The derived category \(\cD(\Fp)\) can be seen as a stable \(\infty\)-category eq
 \[
 \sH \colon \cD(\Fp) \longrightarrow \sH\Fp\text{-}\Mod,
 \]
-that sends a chain complex \(V\) in \(\cD(\Fp)\) to the spectrum \(\sH V = \bigvee_i X_i\), where each \(X_i\) is the Eilemberg-MacLane spectrum with \(\pi_i X_i = H_i(V)\) and \(\pi_jX_i = 0\) if \(i \neq j\).\martin{Or is it better to say \(\sH V = \bigvee_i \Sigma^i\sH(H_i(V))\)? The thing is that \(\sH\) is used to define \(\sH\).}
+that sends a chain complex \(V\) in \(\cD(\Fp)\) to the spectrum \(\sH V = \bigvee_i X_i\), where each \(X_i\) is the Eilemberg-MacLane spectrum with \(\pi_i X_i = H_i(V)\) and \(\pi_jX_i = 0\) if \(i \neq j\).
 On the other direction, the composite
 \[
 \sH\Fp\text{-}\Mod \xra{U} \Sp \xra{\pi_*} \cD(\Fp)
@@ -60,7 +60,7 @@ Also, the forgetful functor \(U \colon \sH\Fp\text{-}\Mod \to \Sp\) has a lax sy
 \sH V \wedge_{\bS} \sH V \to \sH V \ot_{\sH\Fp} \sH V.
 \]
 % If \(X\) is a \(\sH\Fp\)-module, then \(T_p^{\Sp}(X)\) is also a \(\sH\Fp\)-module.
-Their composition induces a (natural) map in \(\sH\Fp\text{-}\Mod\) that Nikoulaus and Scholze denote by \(\can\)\martin{Or rather a map in \(\Sp\) natural with respect to \(\sH \Fp\)-linear maps?}
+Their composition gives a lax symmetric monoidal structure on \(U\circ \sH \colon \cD(\Fp) \to \Sp\), which induces a map in \(\Sp\), natural with respect to morphisms in \(\cD(\Fp)\), that Nikoulaus and Scholze denote by \(\can\)
 \[
 \can \colon T_p^{\Sp}(\sH V) = (\sH V \wedge_{\bS} \overset{p}{\cdots} \wedge_{\bS} \sH V)^{t\cyc_p} \longrightarrow \left(\sH(V \ot_\Fp \overset{p}{\cdots} \ot_\Fp V)\right)^{t\cyc_p}.
 \]
@@ -69,6 +69,7 @@ Furthermore, both \(\sH\) and \(U\) preserve all limits and colimits, so the Tat
 \left(\sH(V \ot_\Fp \overset{p}{\cdots} \ot_\Fp V)\right)^{t\cyc_p} \cong \sH\left((V \ot_\Fp \overset{p}{\cdots} \ot_\Fp V)^{t\cyc_p}\right) = \sH(T_pV),
 \]
 thus, we will instead write \(\can \colon T_p^{\Sp}(\sH V) \to \sH(T_pV)\).
+Formally, \(\can\) is a natural transformation \(T_p^{\Sp} \circ U \circ \sH \to U \circ \sH \circ T_p\) of functors \(\cD(\Fp) \to \Sp\).
 
 \subsection{Ring spectra}
 
@@ -155,7 +156,7 @@ The composite
 \[
 \sH V\xra{\Delta_{p, \sH V}^{t,\Sp}} (\sH V \wedge_{\bS} \overset{p}{\cdots} \wedge_{\bS} \sH V)^{t\cyc_p} \xra{\can} \sH\left((V \ot_\Fp \overset{p}{\cdots} \ot_\Fp V)^{t\cyc_p}\right) = \sH (T_pV)
 \]
-is a map in \(\Sp\) that is natural with respect to \(\sH\Fp\)-linear maps, and so, it induces via \(\pi_*\) a homomorphism \(H_*(V)\to H_*(T_p V)\), natural with respect to graded \(\Fp\)-linear maps.
+is a map in \(\Sp\) that is natural with respect to morphisms in \(\cD(\Fp)\), and so, it induces via \(\pi_*\) a homomorphism \(H_*(V)\to H_*(T_p V)\), natural with respect to graded \(\Fp\)-linear maps.
 Thus, it characterises a natural map \(V \to T_p V\) in \(\cD(\Fp)\), that is, an algebraic Tate diagonal.
 Explicitly, define \(\alpha^t_p \colon \id \to T_p\) as the algebraic Tate diagonal characterised on homology by
 \[
@@ -242,11 +243,11 @@ We want to prove that \(\alpha^t_p\) is precisely \(\Delta^t_p\).
 	In both cases, the induced homomorphism is the identity \(\Fp\to \Fp \cong \Fp\{\widehat e_0\}\). This gives the result, since \((m_{\Fp}^{t\cyc_p})_*\) is precisely the isomorphism \(\widehat e_n \ot 1^{\ot p} \mapsto \widehat e_n\).
 	\end{proof}
 	
-\begin{remark}%Revise
+\begin{remark}\label{rnonlinearity}%Revise
 	Notice that \(\can \circ \Delta_p^{t,\Sp}\) is not \(\sH \Fp\)-linear, as the above diagram shows, since the upper row is the Frobenius \(\varphi_{\sH \Fp}\), and a consequence of \cref{Tfrobenius} is that it is not \(\sH \Fp\)-linear.
 	
 	This implies that there is no \(a\in\Fp^\times\) such that \(\can \circ a \Delta_p^{t,\Sp} = \sH(\Delta^t_p)\), for \(\can \circ \Delta_p^{t,\Sp}\) is a map in \(\Sp\) but not in \(\sH \Fp\text{-}\Mod\).
-	Nevertheless, \(\pi_*(\can \circ \Delta_p^{t,\Sp}(\Fp))\) is indeed a map \(\Fp \to T_p\Fp\) in \(\cD(\Fp)\). 
+	Nevertheless, \(\pi_*(\can \circ \Delta_p^{t,\Sp}(\Fp))\) indeed characterises a map \(\Fp \to T_p\Fp\) in \(\cD(\Fp)\). 
 \end{remark}
 
 %Thus, by \cref{DFpclassification}, we conclude:
@@ -255,15 +256,13 @@ We want to prove that \(\alpha^t_p\) is precisely \(\Delta^t_p\).
 	\(\alpha_p^t\) is the algebraic Tate diagonal \(\Delta_p^t\).
 \end{proposition}
 	\begin{proof}\martin{Maybe it is better to use monoidality instead of \cref{TSp_induces_identity}, although this is sufficient and more straightforward.}
-		By \cref{classification}, we only need to show that \(\alpha_p^t=(\dots, a_{-1}, a_0, a_1,\dots)\), satisfies \(a_n=1\) for all \(n\), which is the definition of the algebraic Tate diagonal \(\Delta_p^t\).
+		By \cref{classification}, we only need to show that \(\alpha_p^t=(\dots, a_{-1}, a_0, a_1,\dots)\) satisfies \(a_n=1\) for all \(n\), which is the definition of the algebraic Tate diagonal \(\Delta_p^t\).
 		
-	\cref{TSp_induces_identity} means that \(a_0=1\), and \(\alpha_p^t\) is stable by \cref{alpha_stable}, which implies that \(a_n=a_0\) for all \(n\), as we saw in \cref{stability}.%Rephrase this
+	\cref{TSp_induces_identity} means that \(a_0=1\), and \(\alpha_p^t\) is stable by \cref{alpha_stable}, which implies that \(a_n=a_0=1\) for all \(n\), as we saw in \cref{stability}.%Rephrase this
 	\end{proof}
 
 
-
-
-\begin{remark}\martin{move to appendix: No-go theorem}
+\subsection{No-go theorem}\martin{move to appendix: No-go theorem}
 	Let \(T_p^\bZ\) denote the endofunctor of \(\cD(\bZ\)) given by \(T_p^\bZ(C)= (C\ot_{\bZ} \overset{p}{\cdots} \ot_{\bZ} C)^{t\cyc_p}\).
 	Theorem III.1.10 in [Nikolaus-Scholze] states the following.\martin{what is the right way of quoting the theorem if we are about to say that it is not yet a theorem?}
 	\begin{quote}
@@ -271,11 +270,15 @@ We want to prove that \(\alpha^t_p\) is precisely \(\Delta^t_p\).
 			Every natural transformation \(\Delta_p^{t, \bZ} \colon \id_{\cD(\bZ)} \to T_p^\bZ\) of functors \(\cD(\bZ)\to\cD(\bZ)\) induces the zero map on homology.%in homology or on homology?
 		\end{theorem}
 	\end{quote}
-	Observe that the existence of algebraic Tate diagonals is a counterexample of this no-go theorem in \(\cD(\Fp)\).
+	Observe that the existence of algebraic Tate diagonals is a counterexample of this no-go theorem in \(\cD(\Fp)\).\martin{There is a small issue here on what do they mean by a natural transformation. If we consider \(1\)-categorical natural transformations, there are \(\Pi_n \Fp\) for the \(\cD(\Fp)\) case, and for the \(\bZ\) case it would be a subset of \(\Pi_n \Fp\) (maybe only the \(0\) natural transformation).
+	
+	It would also make sense (and it seems this is what they have in mind by the classification theorems they use), to consider only what I called stable natural transformations, since they are working with the exactness structure on the functors. At a spectrum level, this does not restrict the amount of natural transformations, but at algebraic level it does, from \(\Pi_n\Fp\) to \(\Fp\).
+	
+	If they mean natural transformations of \(\infty\)-categories, then it is a whole different story.}
 	Yet, the proof of the theorem translates directly to \(\cD(\Fp)\).
 	This is only possible because there is a gap in the proof, which was pointed out to the author by Federico Cantero Morán.
 	
-	In the proof they use the version of \cref{DFpclassification} for \(\cD(\bZ)\), which applied to the functor \(T_p^{\bZ}\) gives
+	In the proof they use the version of [Nikolaus-Scholze, Proposition III.1.2] for \(\cD(\bZ)\), which is not explicitly written in their paper, but would be
 	\begin{quote}
 		\begin{theorem}\label{DZclassification}
 			Evaluation at the chain complex \(\bZ\in\cD(\bZ)\) induces an equivalence
@@ -292,7 +295,7 @@ We want to prove that \(\alpha^t_p\) is precisely \(\Delta^t_p\).
 	
 	But if it is not true I don't think we can say much. Nikolaus and Scholze write a comment about that, saying that they have shown that every natural transformation is pointwise zero but they can't prove that they are all the actual zero natural transformation.
 	
-	What I think is that in \(\bZ\) either there are \(p-1\) nonzero natural transformations that disprove the no-go theorem, plus the zero one, just like in the \(\Fp\) case; or that there is only one valid transformation, the zero one, which therefore would make the no-go theorem true. In both scenarios the current proof has issues, since it relies in this classification theorem, which if true, then the no-go is false, and if not true then you can't use it in the proof.}
+	What I think is that in \(\bZ\) either there are \(p-1\) nonzero (stable) natural transformations that disprove the no-go theorem, plus the zero one, just like in the \(\Fp\) case; or that there is only one valid transformation, the zero one, which therefore would make the no-go theorem true. In both scenarios the current proof has issues, since it relies in this classification theorem, which if true, then the no-go is false, and if not true then you can't use it in the proof.}
 	
 	Then, they claim that \(\can^{\bZ}\circ \Delta_p^{t,\Sp}\) induces on \(\pi_0\) the canonical projection \(\bZ\to\Fp\).
 	Indeed, the Tate valued Frobenius \(\varphi_{\sH \bZ}\) is the upper row of the diagram below, and \cref{Tfrobenius} states that it induces on \(\pi_0\) precisely \(\id_{\Fp}\circ r\), where \(r\) is the reduction modulo \(p\). %But then \(\Delta_p^{t, \bZ} \coloneqq \pi_*(\can^{\bZ}\circ \Delta_p^{t,\Sp})\) is already a counterexample of the no-go theorem, since the induced map on homology is not the zero map.
@@ -325,8 +328,7 @@ We want to prove that \(\alpha^t_p\) is precisely \(\Delta^t_p\).
 		
 	Thus, it is true that the unique way for some \(\sH(\Delta_p^{t, \bZ})\) to factor as \(\can^{\bZ}\circ a \Delta_p^{t,\Sp}\) is that \(a=0\), but what this really means is that the only map that achieves such factorisation is the zero map.
 	
-	Meanwhile, there are \(p-1\) natural transformations \(\id_{\bZ} \to T_p^{\bZ}\) remaining that may not induce the zero map on homology. We will now show that indeed they serve as counterexamples for the no-go theorem.
-\end{remark}
+	Meanwhile, there are \(p-1\) natural transformations \(\id_{\bZ} \to T_p^{\bZ}\) remaining that may not induce the zero map on homology. We will now show that, if \cref{DZclassification} is true, they indeed serve as counterexamples for the no-go theorem.
 
 \begin{definition}\label{ZTatediag}
 	We define the \defn{\(\bZ\)-algebraic Tate diagonal} \(\Delta_p^{t,\bZ}\) as the natural transformation \(\id_{\bZ} \to T_p^{\bZ}\) that corresponds to the canonical projection \(\bZ\to\Fp\) under the equivalence of \cref{DZclassification}.

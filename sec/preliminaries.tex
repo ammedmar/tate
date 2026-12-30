@@ -6,7 +6,7 @@ Let \(\k\) be a field and let \(G\) be a finite abelian group.
 
 \subsection{\(\k[G]\)-modules}\label{Gmodules}
 
-First, we give our conventions for defining the \(G\)-tensor and the linear dual of (left) \(\k[G]\)-modules.\anibal{I suspect that the notion is G-Hom with linear obtained by mapping to a specific module to the unit of the G-tensor. It is probably a closed symmetric monoidal category, which is what the appedix might explain.}
+First, we give our conventions for defining the \(G\)-tensor and the \(G\)-dual of (left) \(\k[G]\)-modules.
 We refer to \cref{Groups} for a more detailed view on these algebraic notions.
 
 \begin{definition}
@@ -46,7 +46,7 @@ We will denote elements in \(M \ot_G N\) simply by \(m \ot n\) (instead of \(m \
 
 \begin{definition}\label{defdual}
 	Let \(M\) be a left \(\k[G]\)-modules.
-	The \defn{linear dual}
+	The \defn{\(G\)-dual}
 	\[
 	M^\dd \coloneqq \hom_{\k[G]}(M,\k[G])
 	\]
@@ -168,7 +168,7 @@ Note that it is well defined, \(d(g^{-1}m \ot n) = d(m \ot gn)\).
 %\]
 
 \begin{definition}	
-	Let \(M = (M_*,d_*)\), where \(d_r \colon M_{r+1} \to M_r\), be a chain complex in \(\cD(\k[G])\). The linear dual \(M^\vee\) is the chain complex \(\underline{\Hom}_{\cD(\k[G])}(M, \k[G])\).
+	Let \(M = (M_*,d_*)\), where \(d_r \colon M_{r+1} \to M_r\), be a chain complex in \(\cD(\k[G])\). The \(G\)-dual \(M^\vee\) is the chain complex \(\underline{\Hom}_{\cD(\k[G])}(M, \k[G])\).
 	More explicitly, 
 	\[
 	(M^\vee)_r = (M_{-r})^\vee,
@@ -307,14 +307,14 @@ we have that \(\widetilde W_p \otimes_{\cyc_p} M\) is a model for \(M^{t\cyc_p}[
 	\cref{fibre_cofibre} will show that this is also the case for \(M = V^{\ot p}\) for \(V\) in \(\cD(\Fp)\). 
 \end{remark}
 
-\begin{remark}
-	We can also regard \(H(\Fp^{t\cyc_p})\) as a free one-dimensional \(\Fp[u,u^{-1}]\)-module with action \martin{This only works for \(\Ftwo\), we need to change it to \(\Fp[u,t,t^{-1}]\) for \(\Fp\).}
-	\[
-	u \cdot \widehat e_i \coloneqq \widehat e_{i+1}.
-	\]
-\end{remark}
+%\begin{remark}
+%	We can also regard \(H(\Fp^{t\cyc_p})\) as a free one-dimensional \(\Fp[u,u^{-1}]\)-module with action \martin{This only works for \(\Ftwo\), we need to change it to \(\Fp[u,t,t^{-1}]\) for \(\Fp\).}
+%	\[
+%	u \cdot \widehat e_i \coloneqq \widehat e_{i+1}.
+%	\]
+%\end{remark}
 
-\subsection{Tate spectral sequences}\martin{relocate this section}
+\subsection{Tate spectral sequences}\martin{Relocate this section, maybe connect it with the \(\Fp\)-linearity of \(T_p\) Lemma, and the subcategory of \(\cD(\Fp)\) of chain complexes for which \(\widehat W_p \ot_{\cyc_p} -\) is a well defined functor, which might be what Anibal called Tate admissible.}
 
 Using \(\widehat W_p\) we can prove the following lemma:
 

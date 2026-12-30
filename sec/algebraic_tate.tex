@@ -159,7 +159,7 @@ Observe that, if \(T\) is an additive functor, this is satisfied for any element
 	\[
 	\widehat e_{(1-p)n} \ot ([x]+[y])^{\ot p} = \widehat e_{(1-p)n} \ot [x]^{\ot p} + \widehat e_{(1-p)n} \ot [y]^{\ot p} + \sum_{i=1}^{(2^p-2)/p} \widehat e_{(1-p)n} \ot N{\bf z}_i,
 	\]
-	but the elements \(\widehat e_{(1-p)n} \ot N{\bf z}_i\) lie on the subcomplex of \(\widehat W_p \ot H(V)^{\ot p}\) of free orbits, which is acyclic, meaning that the term \(\sum_{i=1}^{(2^p-2)/p} \widehat e_{(1-p)n} \ot N{\bf z}_i\) vanishes.\martin{Maybe better to just say that they are norm classes and so they vanish.}
+	but the elements \(\widehat e_{(1-p)n} \ot N{\bf z}_i\) lie on the subcomplex of \(\widehat W_p \ot H(V)^{\ot p}\) of free orbits, which is acyclic, meaning that the term \(\sum_{i=1}^{(2^p-2)/p} \widehat e_{(1-p)n} \ot N{\bf z}_i\) vanishes.\martin{Maybe it is better to just say that they are norm classes and so they vanish.}
 \end{proof}
 
 
@@ -195,7 +195,7 @@ Therefore,
 	\end{tikzcd}
 	\]
 	for some \(\bZ\)-tuple \((\dots, a_{-1}, a_0, a_1,\dots)\in \Pi_n\Fp\).\martin{Is \(\bZ\)-tuple correct?}
-\end{corollary}\martin{Here I can write a comment about May's construction corresponding in this sense with the \(\bZ\)-tuple with \(a_n=\nu(n)\).}
+\end{corollary}\martin{Here I can write a comment about May's construction corresponding in this sense with the \(\bZ\)-tuple with \(a_n=\nu(n)\) (although they do it for \((T_pV)[-1]\)). This could lead to an appendix on a chain level algebraic Tate diagonal that I came up trying to disprove the no-go theorem, adapting May's construction to land on \(T_pV\).}
 
 We are interested in algebraic Tate diagonals that have additional properties, namely stability and monoidality.
 
@@ -306,7 +306,7 @@ We are interested in algebraic Tate diagonals that have additional properties, n
 %\end{remark}
 \subsection{Monoidality}
 
-The identity functor \(\id_{\cD(\Fp)}\) is a strong monoidal functor: for chain complexes \(C\) and \(D\), there is a natural morphism \(\kappa\) in \(\cD(\Fp)\) that is characterised on homology by the Künneth isomorphism \martin{is this correctly formulated? Or rather \(\kappa\) is the identity, which is characterised in homology by the kunneth isomorphism? Thus the identity is monoidal, not lax monoidal. Anibal: The identity better be strong monoidal. }
+The identity functor \(\id_{\cD(\Fp)}\) is a strong monoidal functor: for chain complexes \(C\) and \(D\), there is a natural isomorphism \(\kappa\) in \(\cD(\Fp)\) that is characterised on homology by the Künneth isomorphism
 \[
 \kappa_* \colon H(C) \otimes H(D) \longrightarrow H(C \otimes D).
 \]
@@ -467,7 +467,7 @@ We now employ the algebraic Tate diagonal to understand \(T_p\).
 %	First, note that (\Lambda_V)_*(\widehat e_q \ot v) = \left ((\Delta_p^t)_*(v)\right)[q]. Since we know that \(\Delta_p^t\) is a graded \(\Fp\)-linear map, it is enough to 
 	 First, since \(T_p\) is an endofunctor of \(\cD(\Fp)\), and \(V \cong H(V)\) in \(\cD(\Fp)\), we have that
 	\[
-	T_pV \cong T_pH(V) \cong \widehat W_p \otimes_{\cyc_p} H(V)^{\otimes p}. \martin{WARNING This first step is delicate, I am not fully sure that it is true without any extra assumptions. I think \(V\) bounded below is sufficient, \(V\) of finite type may also work. In particular, this implies that the spectral sequence in Lemma \cref{spectral_seq} converges at the second page for the case \(M = V^{\ot p}\), which should be true with the appropriate assumptions on \(V\). Also, having troubles with this step might mean that \(\widehat W \ot_{\cyc_p} V^{\ot p}\) is not a model of \(T_p V\) when \(V\) does not satisfy those required assumptions.}
+	T_pV \cong T_pH(V) \cong \widehat W_p \otimes_{\cyc_p} H(V)^{\otimes p}. \martin{WARNING This first step is delicate, I am not fully sure that it is true without any extra assumptions. I think \(V\) bounded below is sufficient; \(V\) of finite type may also work. In particular, this implies that the spectral sequence in \cref{spectral_seq} stabilises at the second page for the case \(M = V^{\ot p}\), which should be true with the appropriate assumptions on \(V\). Also, having troubles with this step might mean that \(\widehat W \ot_{\cyc_p} V^{\ot p}\) is not a model of \(T_p V\) when \(V\) does not satisfy those required assumptions, and so we would have to restrict ourselves to a subcategory of \(\cD(\Fp)\).}
 	\]
 	Now, \(H(V)\) is a graded \(\Fp\)-vector space, so we can consider a basis \(\set{v_\alpha}_{\alpha \in A}\) for \(H(V)\).
 	Since \(H(V)^{\ot p}\) is a permutation module, we can decompose it into orbits.
